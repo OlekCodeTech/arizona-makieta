@@ -1,0 +1,180 @@
+// Wszystkie treści w jednym miejscu – później 1:1 do pól ACF / Customizera w WordPress.
+export const BASE = import.meta.env.BASE_URL
+export const img = (n) => `${BASE}img/${n}.jpg`
+
+export const BOOKSY = {
+  wielun: 'https://booksy.com/pl-pl/113208_arizona-barber-shop-klinika-urody-beauty-vision_salon-kosmetyczny_25323_wielun',
+  praszka: 'https://booksy.com/pl-pl/273544_arizona-barber-shop-praszka_barber-shop_13524_praszka',
+}
+// Oceny z Booksy (stan na 12.2026)
+export const BOOKSY_RATING = { wielun: { score: '5.0', count: 3652 }, praszka: { score: '5.0', count: 369 } }
+
+export const STATS = [
+  { n: '15', l: 'barberów' },
+  { n: '2', l: 'lokalizacje' },
+  { n: '5.0', l: 'ocena na Booksy' },
+  { n: '600', l: 'm² w Wieluniu' },
+]
+
+export const SITE = {
+  name: 'Arizona Barber Shop',
+  url: 'https://arizonabarbershop.pl',
+  email: 'arizonabarberwielun@gmail.com',
+  phone: '+48 784 788 044',
+  company: 'Your Progress sp. z o.o.',
+  instagram: 'https://www.instagram.com/arizonabarbershop/',
+  facebook: 'https://www.facebook.com/ArizonaBarberShopWielun',
+}
+
+export const nav = [
+  { label: 'O Arizonie', href: '/o-arizonie' },
+  { label: 'Usługi', href: '/uslugi' },
+  { label: 'Szkolenia', href: '/szkolenia-barberskie' },
+  { label: 'Zostań barberem', href: '/zostan-barberem' },
+  { label: 'Beauty Business', href: '/beauty-business' },
+  { label: 'Galeria', href: '/galeria' },
+  { label: 'Sklep', href: '/sklep' },
+  { label: 'Kontakt', href: '/kontakt' },
+]
+
+// Cennik z Booksy (Wieluń / Praszka, stan 12.2026). „od” = cena u barbera, wyższa u Alana.
+export const services = [
+  { group: 'Strzyżenie', items: [
+    { name: 'Strzyżenie męskie', time: '30 min', price: '50–60 zł', text: 'Konsultacja, cięcie dopasowane do kształtu twarzy, mycie i stylizacja. Klasyka albo fade.' },
+    { name: 'Strzyżenie męskie long trim', time: '1 h', price: '100 zł', text: 'Dla dłuższych włosów – kształt, lekkość i naturalny, zadbany look.' },
+    { name: 'Strzyżenie niestandardowe', time: '45 min', price: '70 zł', text: 'Wzory, nietypowe formy i fryzury wymagające więcej czasu.' },
+    { name: 'Strzyżenie Junior (6–10 lat)', time: '30 min', price: '50 zł', text: 'Dla młodych gentlemanów – spokojnie, przyjaźnie i bez stresu.' },
+    { name: 'Broda', time: '30 min', price: '50–60 zł', text: 'Modelowanie konturu, trymer, brzytwa i pielęgnacja zarostu.' },
+  ]},
+  { group: 'Pakiety', items: [
+    { name: 'Combo (włosy + broda)', time: '1 h', price: '100–110 zł', text: 'Pełne odświeżenie w jednej wizycie.' },
+    { name: 'Combo + farba (włosy / broda)', time: '1 h 15 min', price: '130–140 zł', text: 'Włosy, broda i cover siwizny.' },
+    { name: 'Combo + usuwanie owłosienia z uszu i nosa', time: '1 h 30 min', price: '125 zł', text: 'Komplet z wykończeniem detali.' },
+  ]},
+  { group: 'Inne usługi', items: [
+    { name: 'Modelowanie fryzury', time: '15–30 min', price: '30–40 zł', text: 'Stylizacja na wyjście, sesję lub ważne wydarzenie.' },
+    { name: 'Farba / cover włosy', time: '30 min', price: '50 zł', text: 'Naturalne odsiwianie bez efektu „farbowanych” włosów.' },
+    { name: 'Farba / cover broda', time: '30 min', price: '50 zł', text: 'Wyrównanie koloru i maskowanie siwych pasm.' },
+    { name: 'Usuwanie owłosienia z uszu i nosa', time: '15–30 min', price: '20–25 zł', text: 'Szybko i higienicznie.' },
+    { name: 'Regulacja brwi męska', time: '15 min', price: '50 zł', text: 'Wieluń.' },
+    { name: 'Manicure męski', time: '45 min', price: '90 zł', text: 'Wieluń.' },
+    { name: 'Strzyżenie / combo w niedzielę', time: '30 min / 1 h', price: '80 / 150 zł', text: 'Wieluń – wizyty niedzielne.' },
+  ]},
+  { group: 'Zabiegi na skórę głowy', items: [
+    { name: 'Derma Active Treatment', time: '1 h', price: '350 zł', text: 'Mezoterapia bezigłowa wzmacniająca skórę głowy i cebulki.' },
+    { name: 'Mezoterapia mikroigłowa', time: '1 h', price: '320 zł', text: 'Pobudzenie wzrostu i wzmocnienie włosów.' },
+    { name: 'Mezoterapia igłowa', time: '1 h', price: '600 zł', text: 'Terapia peptydowa przeciw wypadaniu włosów.' },
+    { name: 'Laser tulowy skóry głowy', time: '45 min', price: '900 zł', text: 'Pobudzenie mieszków, poprawa mikrokrążenia, wsparcie terapii łysienia.' },
+  ]},
+]
+
+export const heroSlides = [
+  { src: img('DSC07310-2'), pos: '50% 35%' },
+  { src: img('DSC03749'), pos: '50% 30%' },
+  { src: img('DSC07275'), pos: '50% 25%' },
+]
+
+export const tiles = [
+  { icon: 'calendar', title: 'Umów wizytę', text: 'Strzyżenie, broda, pielęgnacja.', img: img('DSC07663'), href: '/kontakt' },
+  { icon: 'cap', title: 'Arizona Academy', text: 'Szkolenia barberskie 1:1 i w duecie.', img: img('DSC03703'), href: '/szkolenia-barberskie' },
+  { icon: 'team', title: 'Zostań barberem', text: 'Dołącz do naszego zespołu.', img: img('DSC03776'), href: '/zostan-barberem' },
+  { icon: 'chart', title: 'Beauty Business', text: 'Audyt, mentoring, rozwój salonu.', img: img('DSC03591'), href: '/beauty-business' },
+]
+
+export const experience = [
+  { icon: 'burger', title: 'Smash Burger', text: 'Smash burgery ze 100% wołowiny – tuż obok wejścia.', img: img('DSC09688') },
+  { icon: 'glass', title: 'Arizona Bar', text: 'Autorskie drinki, piwo, kawa. Pt–Sob 18:00–23:00.', img: img('DSC09525') },
+  { icon: 'game', title: 'Rozrywka', text: 'Dart, FIFA, beer pong i imprezy z DJ-ami.', img: img('DSC07138') },
+  { icon: 'people', title: 'Społeczność', text: 'Eventy, akcje charytatywne i Arizona Local.', img: img('DSC07157') },
+]
+
+export const values = [
+  { icon: 'scissors', text: 'Profesjonalny barbering' },
+  { icon: 'burger', text: 'Smash Burger + Bar' },
+  { icon: 'cap', text: 'Szkolenia i rozwój' },
+  { icon: 'people', text: 'Silna społeczność' },
+  { icon: 'shield', text: 'Jakość i doświadczenie' },
+]
+
+// UWAGA: imiona i role do uzupełnienia przez Alana
+// Imiona i zdjęcia dopasowane do profili Booksy (Wieluń + Praszka).
+// Zdjęcia z /img/team/ to awatary z Booksy (200 px) – do podmiany na sesję.
+export const team = [
+  { name: 'Alan', gen: 'Alana', role: 'Założyciel · Master barber', img: `${BASE}img/team/alan.jpg`, where: ['Wieluń', 'Praszka'] },
+  { name: 'Łukasz', gen: 'Łukasza', role: 'Barber', img: img('DSC07783'), where: ['Wieluń'] },
+  { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: img('DSC07790'), where: ['Wieluń', 'Praszka'] },
+  { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: img('DSC07812'), where: ['Wieluń'] },
+  { name: 'Franek', gen: 'Franka', role: 'Barber', img: `${BASE}img/team/franek.jpg`, where: ['Wieluń'] },
+  { name: 'Kosta', gen: 'Kosty', role: 'Barber', img: `${BASE}img/team/kosta.jpg`, where: ['Praszka'], ig: 'https://www.instagram.com/ellinascutzz/' },
+]
+
+// Zespół Kliniki Urody Beauty Vision z portretów sesji (role do potwierdzenia z Alanem)
+export const clinic = [
+  { name: 'Dominika O', img: img('DSC07753') },
+  { name: 'Milena', img: img('DSC07739') },
+  { name: 'Oliwia', img: img('DSC07796') },
+  { name: 'Ania P', img: img('DSC07732') },
+  { name: 'Justyna', img: img('DSC03546-2') },
+]
+
+// Z PDF „Szkolenia barberskie” od Alana
+export const trainings = [
+  { tag: '1 dzień · 1:1', title: 'Szkolenie indywidualne', price: '1 500 zł', text: 'Jedna technika lub zagadnienie, pełna uwaga trenera i korekta błędów na bieżąco.' },
+  { tag: '1 dzień · maks. 2 os.', title: 'Szkolenie grupowe', price: '1 300 zł', unit: '/ os.', text: 'Kameralnie: broda, fade lub pigmentacja. Do wdrożenia od razu po szkoleniu.' },
+  { tag: '2 dni · 1:1', title: 'Szkolenie indywidualne', price: '2 900 zł', text: 'Strzyżenia, nożyczki, broda, konsultacja, ergonomia i tempo pracy.', featured: true },
+  { tag: '2 dni · maks. 2 os.', title: 'Szkolenie grupowe', price: '2 500 zł', unit: '/ os.', text: 'Szerszy zakres technik i czas na utrwalenie nawyków w praktyce.' },
+]
+
+export const business = [
+  { title: 'Konsultacja online', price: '500 zł', text: 'Sesja 1:1: zespół, wynagrodzenia, cennik, rentowność, marketing.' },
+  { title: 'Audyt Twojego biznesu', price: '2 500 zł', text: 'Gdzie tracisz czas, klientów lub marżę. Jasny obraz i plan zmian.' },
+  { title: 'Audyt + szkolenie', price: '1 000 zł', old: '2 500 zł', text: 'Audyt w preferencyjnej cenie przy szkoleniu stacjonarnym.' },
+  { title: 'Szkolenie w Twoim salonie', price: '3 000 zł', unit: '/ dzień', text: 'Praca z Tobą i zespołem, w Twoim barbershopie.' },
+  { title: 'Szkolenie online dla zespołu', price: '1 500 zł', text: 'Program budowany na podstawie ankiety diagnostycznej.' },
+  { title: 'Fotel mentora', price: '500 zł', unit: '/ ok. 2 h', text: 'Usługa barberska + konsultacja biznesowa przy jednym fotelu.' },
+  { title: 'Mentoring 1:1 dla właściciela', price: '12 000 zł', unit: '/ mies.', text: 'Stałe partnerstwo doradcze dla liderów, którzy skalują firmę.', wide: true },
+]
+
+export const products = [
+  { name: 'Reuzel Daily Shampoo', meta: '100 / 350 ml', price: 'xx zł' },
+  { name: 'Reuzel szampon oczyszczający', meta: '100 / 350 ml', price: 'xx zł' },
+  { name: 'Reuzel pianka tonizująca', meta: '200 ml', price: 'xx zł' },
+]
+
+export const social = [
+  { img: img('DSC07157') },
+  { img: img('DSC09688') },
+  { img: img('DSC07556') },
+  { img: img('DSC07282') },
+]
+
+export const posts = [
+  { slug: 'jak-dobrac-fryzure-do-ksztaltu-twarzy', cat: 'Barbering', title: 'Jak dobrać fryzurę do kształtu twarzy?', text: 'Praktyczny poradnik barbera.', img: img('DSC03768') },
+  { slug: 'pielegnacja-brody-krok-po-kroku', cat: 'Pielęgnacja', title: 'Codzienna pielęgnacja brody – krok po kroku', text: 'Sprawdzone nawyki i produkty.', img: img('DSC07023') },
+  { slug: 'jak-prowadzic-dochodowy-salon-barberski', cat: 'Biznes', title: 'Jak prowadzić dochodowy salon barberski?', text: 'Wskaźniki, organizacja i rozwój firmy.', img: img('DSC03634') },
+]
+
+export const locations = [
+  {
+    city: 'Wieluń', slug: '/barber-wielun', address: 'ul. św. Barbary 46, 98-300 Wieluń', phone: '+48 784 788 044',
+    hours: ['Pn–Pt 8:00–22:00', 'Sob 7:00–13:00'], img: img('DSC07275'), booksy: BOOKSY.wielun, rating: BOOKSY_RATING.wielun,
+    street: 'ul. św. Barbary 46', zip: '98-300', note: 'Arizona Bar: ul. św. Barbary 46B, wejście od ul. Broniewskiego', region: 'powiat wieluński',
+    near: ['Wieluń', 'Czarnożyły', 'Ostrówek', 'Konopnica', 'Mokrsko', 'Osjaków'],
+    map: 'https://www.google.com/maps?q=Arizona+Barber+Shop+%C5%9Bw.+Barbary+46+Wielu%C5%84&output=embed',
+    schemaHours: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '22:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '07:00', closes: '13:00' },
+    ],
+  },
+  {
+    city: 'Praszka', slug: '/barber-praszka', address: 'Plac Grunwaldzki 27, 46-320 Praszka', phone: '+48 784 788 044',
+    hours: ['Pn–Pt 8:00–22:00', 'Sob 7:00–13:00'], img: img('DSC03749'), booksy: BOOKSY.praszka, rating: BOOKSY_RATING.praszka,
+    street: 'Plac Grunwaldzki 27', zip: '46-320', region: 'powiat oleski',
+    near: ['Praszka', 'Gorzów Śląski', 'Rudniki', 'Pątnów', 'Wieruszów', 'Olesno'],
+    map: 'https://www.google.com/maps?q=Arizona+Barber+Shop+Plac+Grunwaldzki+27+Praszka&output=embed',
+    schemaHours: [
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '22:00' },
+      { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '07:00', closes: '13:00' },
+    ],
+  },
+]
