@@ -24,7 +24,7 @@ export const SITE = {
   company: 'Your Progress sp. z o.o.',
   instagram: 'https://www.instagram.com/arizonabarbershop/',
   facebook: 'https://www.facebook.com/ArizonaBarberShopWielun',
-  tiktok: 'https://www.tiktok.com/', // TODO: link do profilu TikTok od Alana
+  tiktok: 'https://www.tiktok.com/@arizona.barber.bar',
   claim: 'Jeden z największych barbershopów w Polsce',
 }
 

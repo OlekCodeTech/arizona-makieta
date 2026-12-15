@@ -44,7 +44,7 @@ export default function Seo({ title, description, image = import.meta.env.BASE_U
 // ---------- Generatory schema.org ----------
 export const orgSchema = () => ({
   '@type': 'Organization', '@id': SITE.url + '/#org', name: SITE.name, url: SITE.url,
-  logo: SITE.url + '/logo.png', sameAs: [SITE.instagram, SITE.facebook],
+  logo: SITE.url + '/logo.png', sameAs: [SITE.instagram, SITE.facebook, SITE.tiktok],
 })
 
 export const barberSchema = (loc) => ({

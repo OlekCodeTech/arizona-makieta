@@ -98,7 +98,7 @@ export function Socials() {
     <div className="socials">
       <a href={SITE.instagram} aria-label="Instagram"><Icon name="instagram" size={20} /></a>
       <a href={SITE.facebook} aria-label="Facebook"><Icon name="facebook" size={20} /></a>
-      <a href={SITE.tiktok} aria-label="TikTok"><Icon name="tiktok" size={20} /></a>
+      <a href={SITE.tiktok} aria-label="TikTok" target="_blank" rel="noopener"><Icon name="tiktok" size={20} /></a>
     </div>
   )
 }
