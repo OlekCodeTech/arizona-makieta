@@ -130,6 +130,7 @@ export function Footer() {
             <li><Link to="/szkolenia-barberskie">Szkolenia barberskie</Link></li>
             <li><Link to="/zostan-barberem">Zostań barberem</Link></li>
             <li><Link to="/beauty-business">Beauty Business</Link></li>
+            <li><Link to="/zespol">Zespół</Link></li>
             <li><Link to="/sklep">Sklep</Link></li>
             <li><Link to="/vouchery">Vouchery</Link></li>
           </ul>
@@ -258,7 +259,7 @@ export function MiniCart() {
               {items.map((x) => (
                 <li key={x.id}>
                   {x.img ? <img src={x.img} alt="" /> : <span className="ctable__ph drawer__ph">{x.brand || x.name.split(' ')[0]}</span>}
-                  <div><strong>{x.name}</strong><span className="muted">{x.qty} × {pln(x.price)}</span></div>
+                  <div><strong>{x.url ? <Link to={x.url}>{x.name}</Link> : x.name}</strong><span className="muted">{x.qty} × {pln(x.price)}</span></div>
                   <button className="drawer__rm" aria-label={`Usuń ${x.name}`} onClick={() => remove(x.id)}><Icon name="close" size={16} /></button>
                 </li>
               ))}

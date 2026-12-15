@@ -98,7 +98,7 @@ export function History({ more = true }) {
   )
 }
 
-const bookFor = (p, city) => (locations.find((l) => l.city === (city && p.where.includes(city) ? city : p.where[0])) || locations[0]).booksy
+export const bookFor = (p, city) => (locations.find((l) => l.city === (city && p.where.includes(city) ? city : p.where[0])) || locations[0]).booksy
 
 export function Team({ title = 'Poznaj ekspertów.', city }) {
   const people = city ? team.filter((p) => p.where.includes(city)) : team
@@ -110,6 +110,19 @@ export function Team({ title = 'Poznaj ekspertów.', city }) {
     if (d < 0 && el.scrollLeft <= 4) return el.scrollTo({ left: max + 4, behavior: 'smooth' })
     el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' })
   }
+  // autoprzewijanie co 3,5 s; pauza po najechaniu / fokusie, wyłączone przy prefers-reduced-motion
+  const [paused, setPaused] = useState(false)
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = ref.current; if (!el) return
+    const t = setInterval(() => {
+      const card = el.firstElementChild?.getBoundingClientRect().width || 300
+      const max = el.scrollWidth - el.clientWidth - 4
+      if (el.scrollLeft >= max) el.scrollTo({ left: 0, behavior: 'smooth' })
+      else el.scrollBy({ left: card + 14, behavior: 'smooth' })
+    }, 3500)
+    return () => clearInterval(t)
+  }, [paused])
   return (
     <section className="team" aria-labelledby="team-h">
       <div className="container team__grid">
@@ -117,13 +130,13 @@ export function Team({ title = 'Poznaj ekspertów.', city }) {
           <Overline>Nasi barberzy</Overline>
           <h2 id="team-h" className="h2">{title}</h2>
           <p className="lead">Zespół, który łączy doświadczenie, styl i prawdziwą pasję.</p>
-          <Btn to="/o-arizonie#zespol">Poznaj zespół</Btn>
+          <Btn to="/zespol">Poznaj zespół</Btn>
           <div className="team__nav">
             <button className="iconbtn iconbtn--box" onClick={() => go(-1)} aria-label="Poprzedni"><Icon name="arrowL" size={18} /></button>
             <button className="iconbtn iconbtn--box" onClick={() => go(1)} aria-label="Następny"><Icon name="arrow" size={18} /></button>
           </div>
         </div>
-        <div className="team__track" ref={ref}>
+        <div className="team__track" ref={ref} onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} onTouchStart={() => setPaused(true)}>
           {people.map((p) => (
             <figure className="person" key={p.name}>
               <img src={p.img} alt={`${p.name} – ${p.role.toLowerCase()} Arizona Barber Shop ${p.where.join(' i ')}`} loading="lazy" />

@@ -1,0 +1,66 @@
+// Podstrona /zespol – barberzy (z rezerwacją Booksy) + cała ekipa Arizony.
+import { useState } from 'react'
+import { Link } from 'react-router-dom'
+import Seo, { breadcrumbSchema } from '../components/Seo'
+import { PageHero, Btn, SectionHead } from '../components/ui'
+import { Crew, BookingBand, bookFor } from '../components/blocks'
+import Icon from '../Icon'
+import { team, img, SITE } from '../data'
+
+const FILTERS = ['Wszyscy', 'Wieluń', 'Praszka']
+
+export function TeamPage() {
+  const [city, setCity] = useState('Wszyscy')
+  const list = city === 'Wszyscy' ? team : team.filter((p) => p.where.includes(city))
+  const c = [{ name: 'O Arizonie', href: '/o-arizonie' }, { name: 'Zespół', href: '/zespol' }]
+  return (
+    <>
+      <Seo title="Zespół – barberzy Arizona Barber Shop Wieluń i Praszka"
+        description="Poznaj barberów Arizony: Alan, Łukasz, Dawid, Dawid K, Franek i Kosta. Umów się online przez Booksy do wybranego barbera w Wieluniu lub Praszce."
+        schema={[breadcrumbSchema(c), { '@type': 'ItemList', name: 'Barberzy Arizona Barber Shop', itemListElement: team.map((p, i) => ({
+          '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', name: p.name, jobTitle: p.role, image: SITE.url + p.img, worksFor: { '@type': 'BarberShop', name: SITE.name } } })) }]} />
+      <PageHero over="Zespół Arizony" title="Poznaj ekspertów." crumbs={c} img={img('DSC07282')}
+        text="Barberzy z pasją i ekipa, która tworzy klimat Arizony. Wybierz swojego barbera i umów się online." />
+      <main id="main">
+        <section className="section">
+          <div className="container">
+            <div className="tp__head">
+              <SectionHead over="Nasi barberzy" title="Wybierz swojego barbera." />
+              <div className="chips" role="tablist" aria-label="Salon">
+                {FILTERS.map((f) => <button key={f} role="tab" aria-selected={city === f} className={'chip' + (city === f ? ' is-on' : '')} onClick={() => setCity(f)}>{f}</button>)}
+              </div>
+            </div>
+            <div className="tp__grid">
+              {list.map((p) => (
+                <article className="tp" key={p.name}>
+                  <figure className="person"><img src={p.img} alt={`${p.name} – ${p.role.toLowerCase()} Arizona Barber Shop ${p.where.join(' i ')}`} loading="lazy" /></figure>
+                  <div className="tp__body">
+                    <h3 className="tp__name">{p.name}</h3>
+                    <p className="tp__role">{p.role}</p>
+                    <p className="person__where"><Icon name="pin" size={12} /> {p.where.join(' · ')}</p>
+                    <div className="tp__book">
+                      {(city === 'Wszyscy' ? p.where : [city]).map((w) => (
+                        <a key={w} className="btn btn--outline-gold btn--sm" href={bookFor(p, w)} target="_blank" rel="noopener">Umów u {p.gen}{p.where.length > 1 && city === 'Wszyscy' ? ` · ${w}` : ''}<Icon name="calendar" size={14} /></a>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Crew />
+        <section className="section tp__join">
+          <div className="container split">
+            <div className="split__img"><img src={img('DSC03776')} alt="Barber Arizony przy pracy" loading="lazy" /></div>
+            <div>
+              <SectionHead over="Kariera" title="Dołącz do ekipy." text="Szukamy barberów z pasją – doświadczonych i tych, którzy chcą się uczyć w Arizona Academy." />
+              <div className="btn-row"><Btn to="/zostan-barberem">Zostań barberem</Btn><Btn to="/szkolenia-barberskie" variant="outline">Szkolenia</Btn></div>
+            </div>
+          </div>
+        </section>
+        <BookingBand />
+      </main>
+    </>
+  )
+}

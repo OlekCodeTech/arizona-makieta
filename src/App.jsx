@@ -1,8 +1,10 @@
 import { Routes, Route } from 'react-router-dom'
 import { Header, Footer, ScrollToTop, MiniCart } from './components/ui'
 import { Cart, Checkout, OrderDone } from './pages/Checkout'
+import { Shop, Product } from './pages/Shop'
+import { TeamPage } from './pages/TeamPage'
 import Home from './pages/Home'
-import { About, Services, Location, Trainings, Join, Business, Hair, Bar, Gallery, Shop, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
+import { About, Services, Location, Trainings, Join, Business, Hair, Bar, Gallery, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
 
 // Struktura URL = docelowa struktura w WordPress (permalinki /%postname%/)
 export default function App() {
@@ -14,6 +16,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/o-arizonie" element={<About />} />
+        <Route path="/zespol" element={<TeamPage />} />
         <Route path="/uslugi" element={<Services />} />
         <Route path="/barber-wielun" element={<Location city="Wieluń" />} />
         <Route path="/barber-praszka" element={<Location city="Praszka" />} />
@@ -24,6 +27,7 @@ export default function App() {
         <Route path="/arizona-bar" element={<Bar />} />
         <Route path="/galeria" element={<Gallery />} />
         <Route path="/sklep" element={<Shop />} />
+        <Route path="/sklep/:slug" element={<Product />} />
         <Route path="/vouchery" element={<Vouchers />} />
         <Route path="/koszyk" element={<Cart />} />
         <Route path="/zamowienie" element={<Checkout />} />

@@ -75,7 +75,6 @@ export function About() {
           </div>
         </section>
         <div id="zespol"><Team title="Poznaj ekspertów." /></div>
-        <Crew />
         <Experience />
         <LocationCards />
       </main>
@@ -479,52 +478,6 @@ export function Gallery() {
 }
 
 /* ---------------- SKLEP ---------------- */
-export function Shop() {
-  const c = crumbs('Sklep', '/sklep')
-  return (
-    <>
-      <Seo title="Sklep barberski – kosmetyki do włosów i brody | Arizona"
-        description="Kosmetyki do włosów i brody, szampony, pomady oraz szkolenia barberskie i vouchery. Sklep internetowy Arizona Barber Shop."
-        schema={[breadcrumbSchema(c), ...shopTrainings.map((t) => ({ '@type': 'Product', name: t.name, description: t.text, image: SITE.url + t.img, brand: { '@type': 'Brand', name: 'Arizona Academy' },
-          offers: { '@type': 'Offer', priceCurrency: 'PLN', price: String(t.price), availability: 'https://schema.org/InStock', url: SITE.url + '/sklep/' } }))]} />
-      <PageHero over="Sklep Arizona" title="Kosmetyki, szkolenia, vouchery." crumbs={c} img={img('DSC03721')} pos="50% 50%" text="Szkolenia barberskie, kosmetyki, których używamy na fotelu, i vouchery." />
-      <main id="main" className="section">
-        <div className="container shop">
-          <aside className="shop__side">
-            <h2 className="h3">Kategorie</h2>
-            <ul>{[['Szkolenia', '#szkolenia'], [COSMETICS_LIVE ? 'Kosmetyki' : 'Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '#vouchery']].map(([x, h]) => <li key={x}>{h.startsWith('/') ? <Link to={h}>{x}</Link> : <a href={h}>{x}</a>}</li>)}</ul>
-          </aside>
-          <div>
-            <div id="szkolenia" className="shop__group">
-              <h2 className="h3">Szkolenia</h2>
-              <p className="muted">Szkolenia barberskie 1:1 i w duecie oraz doradztwo dla właścicieli salonów. Po zakupie ustalamy termin. <Link to="/szkolenia-barberskie" className="gold">Program szkoleń →</Link></p>
-            </div>
-            <TrainingProducts />
-            <div id="kosmetyki" className="shop__group">
-              <h2 className="h3">Kosmetyki</h2>
-            </div>
-            {COSMETICS_LIVE ? (
-              <>
-                <p className="muted shop__lead">Szampony, pomady, olejki – te same, których używamy na fotelu. Wysyłka InPost albo odbiór w salonie.</p>
-                <ProductCards />
-              </>
-            ) : (
-              <div className="soon">
-                <span className="soon__badge">Już w styczniu</span>
-                <p className="h3">Kosmetyki Arizony wjeżdżają do sklepu po Nowym Roku.</p>
-                <p className="muted">Szampony, pomady, olejki i akcesoria – te same, których używamy na fotelu. Do tego czasu kupisz je na miejscu w salonie.</p>
-              </div>
-            )}
-            <div id="vouchery" className="shop__group">
-              <h2 className="h3">Vouchery</h2>
-              <p className="muted">Voucher na strzyżenie, combo albo dowolną kwotę – PDF na maila od razu po opłaceniu. <Link to="/vouchery" className="gold">Wybierz voucher →</Link></p>
-            </div>
-          </div>
-        </div>
-      </main>
-    </>
-  )
-}
 
 /* ---------------- VOUCHERY ---------------- */
 export function Vouchers() {

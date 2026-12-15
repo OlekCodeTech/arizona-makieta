@@ -79,7 +79,7 @@ export function Cart() {
                       <tr key={x.id}>
                         <td className="ctable__prod">
                           {x.img ? <img src={x.img} alt="" /> : <span className="ctable__ph">{x.brand || x.name.split(' ')[0]}</span>}
-                          <div><strong>{x.name}</strong><small className="muted">{x.cat}{x.meta ? ` · ${x.meta}` : ''}</small></div>
+                          <div><strong>{x.url ? <Link to={x.url}>{x.name}</Link> : x.name}</strong><small className="muted">{x.cat}{x.meta ? ` · ${x.meta}` : ''}</small></div>
                         </td>
                         <td data-label="Cena">{pln(x.price)}</td>
                         <td data-label="Ilość"><Qty x={x} /></td>
