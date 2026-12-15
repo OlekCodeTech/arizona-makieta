@@ -194,7 +194,7 @@ export function Location({ city }) {
             <div className="split__img"><img src={img(l.city === 'Wieluń' ? 'DSC07663' : 'DSC03784')} alt={`Barber podczas strzyżenia męskiego – Arizona ${l.city}`} loading="lazy" /></div>
           </div>
         </section>
-        <Team title={`Barberzy w ${loc}.`} city={l.city} />
+        <Team title={`Barberzy w ${loc}.`} city={l.city} all />
         <BookingBand first={l.city} />
         <Faq items={faq} title={`Barber ${l.city} – FAQ`} />
         <LocationCards />

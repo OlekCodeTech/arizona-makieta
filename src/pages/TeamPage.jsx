@@ -5,19 +5,21 @@ import Seo, { breadcrumbSchema } from '../components/Seo'
 import { PageHero, Btn, SectionHead } from '../components/ui'
 import { Crew, BookingBand, bookFor } from '../components/blocks'
 import Icon from '../Icon'
-import { team, img, SITE } from '../data'
+import { team, barberki, img, SITE } from '../data'
+
+const ALL = [...team, ...barberki]
 
 const FILTERS = ['Wszyscy', 'Wieluń', 'Praszka']
 
 export function TeamPage() {
   const [city, setCity] = useState('Wszyscy')
-  const list = city === 'Wszyscy' ? team : team.filter((p) => p.where.includes(city))
+  const list = city === 'Wszyscy' ? ALL : ALL.filter((p) => p.where.includes(city))
   const c = [{ name: 'O Arizonie', href: '/o-arizonie' }, { name: 'Zespół', href: '/zespol' }]
   return (
     <>
       <Seo title="Zespół – barberzy Arizona Barber Shop Wieluń i Praszka"
-        description="Poznaj barberów Arizony: Alan, Łukasz, Dawid, Dawid K, Franek i Kosta. Umów się online przez Booksy do wybranego barbera w Wieluniu lub Praszce."
-        schema={[breadcrumbSchema(c), { '@type': 'ItemList', name: 'Barberzy Arizona Barber Shop', itemListElement: team.map((p, i) => ({
+        description="Poznaj 15 barberów i barberek Arizony oraz zespół Kliniki Urody Beauty Vision. Umów się online przez Booksy do wybranej osoby w Wieluniu lub Praszce."
+        schema={[breadcrumbSchema(c), { '@type': 'ItemList', name: 'Barberzy Arizona Barber Shop', itemListElement: ALL.map((p, i) => ({
           '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', name: p.name, jobTitle: p.role, image: SITE.url + p.img, worksFor: { '@type': 'BarberShop', name: SITE.name } } })) }]} />
       <PageHero over="Zespół Arizony" title="Poznaj ekspertów." crumbs={c} img={img('DSC07282')}
         text="Barberzy z pasją i ekipa, która tworzy klimat Arizony. Wybierz swojego barbera i umów się online." />
@@ -25,7 +27,7 @@ export function TeamPage() {
         <section className="section">
           <div className="container">
             <div className="tp__head">
-              <SectionHead over="Nasi barberzy" title="Wybierz swojego barbera." />
+              <SectionHead over={`${ALL.length} barberów i barberek`} title="Wybierz swojego barbera." />
               <div className="chips" role="tablist" aria-label="Salon">
                 {FILTERS.map((f) => <button key={f} role="tab" aria-selected={city === f} className={'chip' + (city === f ? ' is-on' : '')} onClick={() => setCity(f)}>{f}</button>)}
               </div>

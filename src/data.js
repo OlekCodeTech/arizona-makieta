@@ -113,13 +113,46 @@ export const team = [
 ]
 
 // Zespół Arizony / Kliniki Urody Beauty Vision – zdjęcia z sesji (role do potwierdzenia z Alanem)
-export const crew = [
-  ...['Aleksandra', 'Ania', 'Dominika', 'Gosia', 'Jola', 'Justyna', 'Klaudia M', 'Klaudia S', 'Milena', 'Oliwia']
-    .map((name) => ({ name, img: `${BASE}img/team/${name.toLowerCase().replace(' ', '-')}.jpg` })),
-  // brak zdjęć z sesji – awatary z Booksy Wieluń (200 px), do podmiany
-  ...[['Dr Klaudia Kowalczyk', 'dr-klaudia'], ['Paulina', 'paulina'], ['Klaudia K', 'klaudia-k'], ['Klaudia', 'klaudia'], ['Dariusz', 'dariusz'], ['Martyna', 'martyna'], ['Monika', 'monika'],
-    ['Małgorzata', 'malgorzata'], ['Daria K', 'daria-k'], ['Marta', 'marta'], ['Dominika R', 'dominika-r'], ['Daria', 'daria'], ['Natalia', 'natalia'], ['Izabela', 'izabela']]
-    .map(([name, f]) => ({ name, img: `${BASE}img/team/b-${f}.jpg`, booksy: true })),
+// Barberki – wg Booksy Wieluń wykonują pełen zakres usług barberskich (strzyżenie, broda, combo). Zdjęcia z sesji.
+const T = (f) => `${BASE}img/team/${f}.jpg`
+export const barberki = [
+  ['Aleksandra', 'Aleksandry', 'aleksandra'], ['Ania P', 'Ani', 'ania'], ['Dominika O', 'Dominiki', 'dominika'], ['Gosia', 'Gosi', 'gosia'],
+  ['Jola', 'Joli', 'jola'], ['Justyna', 'Justyny', 'justyna'], ['Klaudia Ś', 'Klaudii Ś.', 'klaudia-s'], ['Milena', 'Mileny', 'milena'], ['Oliwia', 'Oliwii', 'oliwia'],
+].map(([name, gen, f]) => ({ name, gen, role: 'Barberka', img: T(f), where: ['Wieluń'] }))
+
+// Klinika Urody Beauty Vision i reszta ekipy – role wg usług przypisanych na Booksy Wieluń.
+// Awatary z Booksy (200 px) do podmiany na zdjęcia z sesji; bez zdjęcia = inicjały.
+const B = (f) => `${BASE}img/team/b-${f}.jpg`
+export const crewGroups = [
+  { id: 'klinika', title: 'Lekarz i kosmetologia', text: 'Klinika Urody Beauty Vision – zabiegi na twarz i ciało, trychologia, lasery.', people: [
+    { name: 'Dr Klaudia Kowalczyk', role: 'Lekarz', img: B('dr-klaudia') },
+    { name: 'Paulina', role: 'Kosmetolog · trychologia', img: B('paulina') },
+    { name: 'Magdalena', role: 'Zabiegi laserowe' },
+  ] },
+  { id: 'brwi', title: 'Brwi, rzęsy, makijaż', text: 'Stylizacja brwi i rzęs, makijaż, depilacja woskiem, opalanie natryskowe.', people: [
+    { name: 'Małgorzata', role: 'Właścicielka · szkoleniowiec', img: B('malgorzata') },
+    { name: 'Klaudia', role: 'Brwi · rzęsy · makijaż', img: B('klaudia') },
+    { name: 'Martyna', role: 'Brwi · rzęsy · makijaż', img: B('martyna') },
+    { name: 'Monika', role: 'Makijaż · brwi', img: B('monika') },
+    { name: 'Paulina M', role: 'Rzęsy · brwi' },
+  ] },
+  { id: 'paznokcie', title: 'Stylizacja paznokci', text: 'Manicure, pedicure i stylizacja paznokci – także manicure męski.', people: [
+    { name: 'Izabela', role: 'Stylistka paznokci', img: B('izabela') },
+    { name: 'Natalia', role: 'Stylistka paznokci', img: B('natalia') },
+    { name: 'Daria', role: 'Stylistka paznokci', img: B('daria') },
+    { name: 'Daria K', role: 'Stylistka paznokci', img: B('daria-k') },
+    { name: 'Dominika R', role: 'Stylistka paznokci', img: B('dominika-r') },
+    { name: 'Marta', role: 'Stylistka paznokci', img: B('marta') },
+    { name: 'Ania', role: 'Stylistka paznokci', img: B('ania') },
+  ] },
+  { id: 'fizjo', title: 'Fizjoterapia i masaż', text: 'Fizjoterapia, osteopatia, masaże i rytuały SPA.', people: [
+    { name: 'Dariusz', role: 'Fizjoterapeuta', img: B('dariusz') },
+    { name: 'Klaudia K', role: 'Fizjoterapeutka · masaż', img: B('klaudia-k') },
+    { name: 'Dominika N', role: 'Masaż · rytuały SPA', img: B('dominika-n') },
+  ] },
+  { id: 'ekipa', title: 'Ekipa Arizony', text: 'Recepcja, bar i obsługa.', people: [
+    { name: 'Klaudia M', role: 'Rola do potwierdzenia', img: T('klaudia-m') },
+  ] },
 ]
 
 // Z PDF „Szkolenia barberskie” od Alana

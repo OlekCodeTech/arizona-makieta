@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../Icon'
 import { useCart, pln, toNum } from '../cart'
 import { Btn, Overline, SectionHead, Socials } from './ui'
-import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, crew, services } from '../data'
+import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, crewGroups, barberki, services } from '../data'
 
 export function HomeHero() {
   const [i, setI] = useState(0)
@@ -100,8 +100,9 @@ export function History({ more = true }) {
 
 export const bookFor = (p, city) => (locations.find((l) => l.city === (city && p.where.includes(city) ? city : p.where[0])) || locations[0]).booksy
 
-export function Team({ title = 'Poznaj ekspertów.', city }) {
-  const people = city ? team.filter((p) => p.where.includes(city)) : team
+export function Team({ title = 'Poznaj ekspertów.', city, all }) {
+  const base = all ? [...team, ...barberki] : team
+  const people = city ? base.filter((p) => p.where.includes(city)) : base
   const ref = useRef(null)
   const go = (d) => {
     const el = ref.current; if (!el) return
@@ -417,19 +418,30 @@ export function TrichoBand() {
   )
 }
 
+const initials = (n) => n.replace(/^Dr\.? /, '').split(' ').map((x) => x[0]).join('').slice(0, 2)
 export function Crew() {
   return (
     <section className="section crew" aria-labelledby="crew-h">
       <div className="container">
-        <SectionHead over="Zespół Arizony" title="Ludzie, którzy tworzą to miejsce." text="Recepcja, bar i Klinika Urody Beauty Vision – cała ekipa pod jednym dachem." />
-        <div className="crew__grid">
-          {crew.map((p) => (
-            <figure className={'person person--sm' + (p.booksy ? ' person--avatar' : '')} key={p.name}>
-              <img src={p.img} alt={`${p.name} – zespół Arizona Barber Shop i Kliniki Urody Beauty Vision`} loading="lazy" />
-              <figcaption><strong>{p.name}</strong></figcaption>
-            </figure>
-          ))}
-        </div>
+        <SectionHead over="Klinika Urody Beauty Vision" title="Cała ekipa pod jednym dachem." text="Lekarz, kosmetolożki, stylistki brwi, rzęs i paznokci, fizjoterapeuci – wszystkich umówisz przez Booksy." />
+        {crewGroups.map((g) => (
+          <div className="crew__group" key={g.id}>
+            <div className="crew__ghead">
+              <h3 id={g.id === 'klinika' ? 'crew-h' : undefined} className="h3">{g.title}</h3>
+              <p className="muted">{g.text}</p>
+            </div>
+            <div className="crew__grid">
+              {g.people.map((p) => (
+                <figure className={'person person--sm' + (p.img?.includes('/b-') ? ' person--avatar' : '')} key={p.name}>
+                  {p.img ? <img src={p.img} alt={`${p.name} – ${p.role.toLowerCase()}, Arizona Barber Shop + Klinika Urody Beauty Vision Wieluń`} loading="lazy" />
+                    : <div className="person__ph" aria-hidden="true">{initials(p.name)}</div>}
+                  <figcaption><strong>{p.name}</strong><span>{p.role}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="btn-row"><Btn href={BOOKSY.wielun} icon="calendar">Umów się na Booksy</Btn></div>
       </div>
     </section>
   )
