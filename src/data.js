@@ -24,14 +24,16 @@ export const SITE = {
   company: 'Your Progress sp. z o.o.',
   instagram: 'https://www.instagram.com/arizonabarbershop/',
   facebook: 'https://www.facebook.com/ArizonaBarberShopWielun',
+  tiktok: 'https://www.tiktok.com/', // TODO: link do profilu TikTok od Alana
+  claim: 'Jeden z największych barbershopów w Polsce',
 }
 
 export const nav = [
   { label: 'O Arizonie', href: '/o-arizonie' },
   { label: 'Usługi', href: '/uslugi' },
-  { label: 'Szkolenia', href: '/szkolenia-barberskie' },
-  { label: 'Zostań barberem', href: '/zostan-barberem' },
+  { label: 'Szkolenia', href: '/szkolenia-barberskie', hot: true },
   { label: 'Beauty Business', href: '/beauty-business' },
+  { label: 'Bar', href: '/arizona-bar' },
   { label: 'Galeria', href: '/galeria' },
   { label: 'Sklep', href: '/sklep' },
   { label: 'Kontakt', href: '/kontakt' },
@@ -47,6 +49,7 @@ export const services = [
     { name: 'Broda', time: '30 min', price: '50–60 zł', text: 'Modelowanie konturu, trymer, brzytwa i pielęgnacja zarostu.' },
   ]},
   { group: 'Pakiety', items: [
+    { name: 'Combo Premium', time: '1 h 30 min', price: 'xx zł', featured: true, text: 'Włosy + broda w wersji premium: konsultacja, mycie i masaż skóry głowy, gorący ręcznik, brzytwa i stylizacja. Do tego drink w Arizona Bar.' },
     { name: 'Combo (włosy + broda)', time: '1 h', price: '100–110 zł', text: 'Pełne odświeżenie w jednej wizycie.' },
     { name: 'Combo + farba (włosy / broda)', time: '1 h 15 min', price: '130–140 zł', text: 'Włosy, broda i cover siwizny.' },
     { name: 'Combo + usuwanie owłosienia z uszu i nosa', time: '1 h 30 min', price: '125 zł', text: 'Komplet z wykończeniem detali.' },
@@ -98,24 +101,19 @@ export const values = [
 
 // UWAGA: imiona i role do uzupełnienia przez Alana
 // Imiona i zdjęcia dopasowane do profili Booksy (Wieluń + Praszka).
-// Zdjęcia z /img/team/ to awatary z Booksy (200 px) – do podmiany na sesję.
+// Zdjęcia z sesji „OSOBY BOOKSY” (12.2026). Kosta – nadal awatar z Booksy.
 export const team = [
-  { name: 'Alan', gen: 'Alana', role: 'Założyciel · Master barber', img: `${BASE}img/team/alan.jpg`, where: ['Wieluń', 'Praszka'] },
-  { name: 'Łukasz', gen: 'Łukasza', role: 'Barber', img: img('DSC07783'), where: ['Wieluń'] },
-  { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: img('DSC07790'), where: ['Wieluń', 'Praszka'] },
-  { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: img('DSC07812'), where: ['Wieluń'] },
+  { name: 'Alan', gen: 'Alana', role: 'Założyciel · Barber', img: `${BASE}img/team/alan.jpg`, where: ['Wieluń', 'Praszka'] },
+  { name: 'Łukasz', gen: 'Łukasza', role: 'Barber', img: `${BASE}img/team/lukasz.jpg`, where: ['Wieluń'] },
+  { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: `${BASE}img/team/dawid.jpg`, where: ['Wieluń', 'Praszka'] },
+  { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: `${BASE}img/team/dawid-k.jpg`, where: ['Wieluń'] },
   { name: 'Franek', gen: 'Franka', role: 'Barber', img: `${BASE}img/team/franek.jpg`, where: ['Wieluń'] },
   { name: 'Kosta', gen: 'Kosty', role: 'Barber', img: `${BASE}img/team/kosta.jpg`, where: ['Praszka'], ig: 'https://www.instagram.com/ellinascutzz/' },
 ]
 
-// Zespół Kliniki Urody Beauty Vision z portretów sesji (role do potwierdzenia z Alanem)
-export const clinic = [
-  { name: 'Dominika O', img: img('DSC07753') },
-  { name: 'Milena', img: img('DSC07739') },
-  { name: 'Oliwia', img: img('DSC07796') },
-  { name: 'Ania P', img: img('DSC07732') },
-  { name: 'Justyna', img: img('DSC03546-2') },
-]
+// Zespół Arizony / Kliniki Urody Beauty Vision – zdjęcia z sesji (role do potwierdzenia z Alanem)
+export const crew = ['Aleksandra', 'Ania', 'Dominika', 'Gosia', 'Jola', 'Justyna', 'Klaudia M', 'Klaudia S', 'Milena', 'Oliwia']
+  .map((name) => ({ name, img: `${BASE}img/team/${name.toLowerCase().replace(' ', '-')}.jpg` }))
 
 // Z PDF „Szkolenia barberskie” od Alana
 export const trainings = [
@@ -126,13 +124,13 @@ export const trainings = [
 ]
 
 export const business = [
-  { title: 'Konsultacja online', price: '500 zł', text: 'Sesja 1:1: zespół, wynagrodzenia, cennik, rentowność, marketing.' },
-  { title: 'Audyt Twojego biznesu', price: '2 500 zł', text: 'Gdzie tracisz czas, klientów lub marżę. Jasny obraz i plan zmian.' },
-  { title: 'Audyt + szkolenie', price: '1 000 zł', old: '2 500 zł', text: 'Audyt w preferencyjnej cenie przy szkoleniu stacjonarnym.' },
-  { title: 'Szkolenie w Twoim salonie', price: '3 000 zł', unit: '/ dzień', text: 'Praca z Tobą i zespołem, w Twoim barbershopie.' },
-  { title: 'Szkolenie online dla zespołu', price: '1 500 zł', text: 'Program budowany na podstawie ankiety diagnostycznej.' },
-  { title: 'Fotel mentora', price: '500 zł', unit: '/ ok. 2 h', text: 'Usługa barberska + konsultacja biznesowa przy jednym fotelu.' },
-  { title: 'Mentoring 1:1 dla właściciela', price: '12 000 zł', unit: '/ mies.', text: 'Stałe partnerstwo doradcze dla liderów, którzy skalują firmę.', wide: true },
+  { title: 'Konsultacja online', price: '500 zł', img: img('DSC03600'), text: 'Sesja 1:1: zespół, wynagrodzenia, cennik, rentowność, marketing.' },
+  { title: 'Audyt Twojego biznesu', price: '2 500 zł', img: img('DSC03634'), text: 'Gdzie tracisz czas, klientów lub marżę. Jasny obraz i plan zmian.' },
+  { title: 'Audyt + szkolenie', price: '1 000 zł', old: '2 500 zł', img: img('DSC03687'), text: 'Audyt w preferencyjnej cenie przy szkoleniu stacjonarnym.' },
+  { title: 'Szkolenie w Twoim salonie', price: '3 000 zł', unit: '/ dzień', img: img('DSC03582'), text: 'Praca z Tobą i zespołem, w Twoim barbershopie.' },
+  { title: 'Szkolenie online dla zespołu', price: '1 500 zł', img: img('DSC03624'), text: 'Program budowany na podstawie ankiety diagnostycznej.' },
+  { title: 'Fotel mentora', price: '500 zł', unit: '/ ok. 2 h', img: img('DSC03611'), text: 'Usługa barberska + konsultacja biznesowa przy jednym fotelu.' },
+  { title: 'Mentoring 1:1 dla właściciela', price: '12 000 zł', unit: '/ mies.', img: img('DSC03591'), text: 'Stałe partnerstwo doradcze dla liderów, którzy skalują firmę.', wide: true },
 ]
 
 export const products = [
@@ -177,4 +175,20 @@ export const locations = [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '07:00', closes: '13:00' },
     ],
   },
+]
+
+// Arizona Bar – kalendarz wydarzeń (w WP: CPT „wydarzenie” / The Events Calendar).
+// UWAGA: przykładowe wpisy do makiety – prawdziwy kalendarz 2027 od Alana.
+export const BAR = {
+  hours: 'Pt–Sob 18:00–23:00',
+  address: 'ul. św. Barbary 46B, Wieluń (wejście od ul. Broniewskiego)',
+  drinks: ['Cactus Jack', 'Arizona Sunset', 'Piwo z beczki', 'Kawa i lemoniady'],
+}
+export const events = [
+  { date: '2027-01-16', title: 'Noc Route 66 – DJ set', cat: 'Impreza', text: 'Start sezonu 2027: DJ, drinki autorskie i smash burgery do późna.' },
+  { date: '2027-02-13', title: 'Turniej FIFA', cat: 'Turniej', text: 'Zapisy drużyn 2v2 w barze. Nagrody dla najlepszych.' },
+  { date: '2027-03-06', title: 'Wieczór whisky', cat: 'Degustacja', text: 'Degustacja kilku whisky z opowieścią o każdej butelce.' },
+  { date: '2027-04-24', title: 'Urodziny nowej Arizony', cat: 'Impreza', text: 'Rok w nowym lokalu – świętujemy z klientami i ekipą.' },
+  { date: '2027-05-22', title: 'Beer pong cup', cat: 'Turniej', text: 'Turniej beer ponga z nagrodami od Arizony.' },
+  { date: '2027-06-12', title: 'Arizona Local – charytatywnie', cat: 'Społeczność', text: 'Strzyżenia i bar na rzecz lokalnej zbiórki.' },
 ]

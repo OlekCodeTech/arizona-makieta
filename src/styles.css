@@ -509,3 +509,87 @@ ul { margin: 0; padding: 0; list-style: none; }
 .prod--train .prod__foot { margin-top: auto; padding-top: 14px; }
 .prod__foot s { font-size: 16px; color: var(--muted); margin-right: 4px; }
 .prod__foot small { font: 400 13px var(--ff-body); color: var(--muted); }
+
+/* ===== Poprawki od Alana (12.2026) ===== */
+/* wyróżnik */
+.claim { display: inline-flex; gap: 8px; align-items: center; margin: 0 0 26px; padding: 8px 14px; border: 1px solid var(--line); background: rgba(13,11,9,.55); color: var(--gold-2); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.claim span { color: var(--gold); }
+/* nav: szkolenia */
+.mainnav a.is-hot { color: var(--gold); }
+.mainnav a.is-hot::before { content: 'TOP'; position: absolute; top: -12px; right: -14px; font-size: 8px; letter-spacing: .1em; background: var(--gold); color: var(--ink); padding: 2px 4px; }
+/* voucher – zdjęcie */
+.vphoto { margin: 0; overflow: hidden; border: 1px solid var(--gold-dark); box-shadow: 0 40px 80px rgba(0,0,0,.6); }
+.vphoto img { width: 100%; display: block; aspect-ratio: 1080 / 910; object-fit: cover; }
+/* business – okładki */
+.bcard { padding: 0 0 26px; overflow: hidden; }
+.bcard > *:not(.bcard__img) { padding-inline: 26px; }
+.bcard__img { aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 20px; }
+.bcard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.bcard:hover .bcard__img img { transform: scale(1.04); }
+.bcard--wide .bcard__img { aspect-ratio: 32 / 9; }
+/* Academy */
+.academy { position: relative; padding: var(--sec) 0; overflow: hidden; border-block: 1px solid var(--gold-dark); }
+.academy__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: brightness(.28) saturate(.8); }
+.academy::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13,11,9,.9) 30%, rgba(13,11,9,.4)); }
+.academy__grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+.academy__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.academy__list li { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; padding: 18px 22px; background: rgba(28,23,18,.85); border: 1px solid var(--line); backdrop-filter: blur(4px); }
+.academy__list li.is-featured { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.academy__tag { grid-column: 1 / -1; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.academy__list strong { font: 400 24px/1 var(--ff-head); text-transform: uppercase; }
+.academy__price { font: 400 30px/1 var(--ff-head); color: var(--gold-2); white-space: nowrap; }
+.academy__price small { font: 400 12px var(--ff-body); color: var(--muted); }
+.academy__list li.academy__biz { display: block; background: var(--gold); border-color: var(--gold); }
+.academy__biz a { color: var(--ink); display: flex; align-items: center; gap: 8px; font-size: 14px; }
+/* Trychologia */
+.tricho { padding: var(--sec) 0; background: var(--cream); color: var(--ink); }
+.tricho .overline { color: var(--gold-dark); }
+.tricho .lead { color: #4a3f33; }
+.tricho__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 56px; align-items: center; }
+.tricho__img img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.tricho__list { list-style: none; padding: 0; margin: 22px 0 28px; border-top: 1px solid rgba(26,21,16,.15); }
+.tricho__list li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(26,21,16,.15); color: var(--gold-dark); }
+.tricho__list span { color: var(--ink); font-weight: 600; }
+.tricho__list strong { font: 400 22px var(--ff-head); color: var(--ink); }
+.tricho .btn--outline { color: var(--ink); border-color: var(--ink); }
+/* wyróżniona usługa */
+.featsvc { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 30px; align-items: center; padding: 40px; margin-bottom: 50px; border: 1px solid var(--gold); background: linear-gradient(120deg, #2a2016, #15110e); }
+.featsvc__badge { position: absolute; top: -12px; left: 40px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
+.featsvc__side { display: grid; gap: 10px; justify-items: end; }
+.featsvc__side strong { font: 400 46px/1 var(--ff-head); color: var(--gold-2); }
+.featsvc__side span { color: var(--muted); font-size: 13px; display: flex; gap: 6px; align-items: center; }
+.pricelist li.is-featured h3 { color: var(--gold-2); }
+.tag { display: inline-block; margin-left: 8px; vertical-align: middle; font: 700 9px/1 var(--ff-body); letter-spacing: .12em; text-transform: uppercase; background: var(--gold); color: var(--ink); padding: 4px 6px; }
+/* zespół */
+.crew__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 30px; }
+.person--sm strong { font-size: 18px; }
+/* sklep – kosmetyki wkrótce */
+.soon { position: relative; padding: 36px; border: 1px dashed var(--gold-dark); background: var(--card); }
+.soon__badge { display: inline-block; margin-bottom: 12px; background: var(--gold); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 10px; }
+/* bar – kalendarz */
+.events { list-style: none; padding: 0; margin: 30px 0 0; display: grid; gap: 12px; }
+.event { display: grid; grid-template-columns: 110px 1fr auto; gap: 26px; align-items: center; padding: 20px 24px; background: var(--card); border: 1px solid var(--line); transition: border-color .2s; }
+.event:hover { border-color: var(--gold); }
+.event__date { display: grid; justify-items: center; padding-right: 20px; border-right: 1px solid var(--line); }
+.event__date b { font: 400 52px/1 var(--ff-head); color: var(--gold); }
+.event__date span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.event__cat { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.event h3 { font: 400 28px/1.05 var(--ff-head); text-transform: uppercase; margin: 4px 0 6px; }
+.event p { margin: 0; }
+@media (max-width: 1024px) {
+  .academy__grid, .tricho__grid { grid-template-columns: 1fr; gap: 36px; }
+  .crew__grid { grid-template-columns: repeat(3, 1fr); }
+  .featsvc { grid-template-columns: 1fr; }
+  .featsvc__side { justify-items: start; }
+}
+@media (max-width: 680px) {
+  .crew__grid { grid-template-columns: repeat(2, 1fr); }
+  .event { grid-template-columns: 80px 1fr; gap: 16px; }
+  .event .btn { grid-column: 1 / -1; justify-self: start; }
+  .event__date b { font-size: 40px; }
+  .featsvc { padding: 30px 22px; }
+  .claim { font-size: 11px; }
+  .mainnav a.is-hot::before { right: auto; left: 100%; top: 0; margin-left: 8px; }
+}
+.mainnav a { white-space: nowrap; }
+@media (min-width: 1025px) and (max-width: 1360px) { .mainnav ul { gap: 18px; } .mainnav a { letter-spacing: .08em; } }

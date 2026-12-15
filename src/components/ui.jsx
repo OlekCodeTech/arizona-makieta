@@ -75,7 +75,7 @@ export function Header() {
         <Logo />
         <nav className={'mainnav' + (open ? ' is-open' : '')} aria-label="Menu główne">
           <ul>
-            {nav.map((n) => <li key={n.href}><NavLink to={n.href}>{n.label}</NavLink></li>)}
+            {nav.map((n) => <li key={n.href}><NavLink to={n.href} className={n.hot ? 'is-hot' : undefined}>{n.label}</NavLink></li>)}
           </ul>
           <Btn href={BOOKSY.wielun} icon="calendar" className="btn btn--gold mainnav__cta">Umów wizytę</Btn>
         </nav>
@@ -98,6 +98,7 @@ export function Socials() {
     <div className="socials">
       <a href={SITE.instagram} aria-label="Instagram"><Icon name="instagram" size={20} /></a>
       <a href={SITE.facebook} aria-label="Facebook"><Icon name="facebook" size={20} /></a>
+      <a href={SITE.tiktok} aria-label="TikTok"><Icon name="tiktok" size={20} /></a>
     </div>
   )
 }
@@ -116,6 +117,7 @@ export function Footer() {
           <ul>
             <li><Link to="/o-arizonie">O Arizonie</Link></li>
             <li><Link to="/uslugi">Usługi i cennik</Link></li>
+            <li><Link to="/arizona-bar">Arizona Bar</Link></li>
             <li><Link to="/galeria">Galeria</Link></li>
             <li><Link to="/strefa-wiedzy">Strefa wiedzy</Link></li>
             <li><Link to="/kontakt">Kontakt</Link></li>

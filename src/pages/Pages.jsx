@@ -1,9 +1,9 @@
 import { Link, useParams, Navigate } from 'react-router-dom'
 import Seo, { breadcrumbSchema, barberSchema, faqSchema, courseSchema, orgSchema } from '../components/Seo'
 import { PageHero, SectionHead, Btn, Faq, CtaBand, LocationCards, Overline } from '../components/ui'
-import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings } from '../components/blocks'
+import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings, AcademyBand, TrichoBand, Crew } from '../components/blocks'
 import Icon from '../Icon'
-import { img, services, locations, trainings, posts, BOOKSY, SITE } from '../data'
+import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events } from '../data'
 
 const crumbs = (name, href) => [{ name, href }]
 
@@ -26,12 +26,13 @@ export function About() {
               <Overline>Założyciel</Overline>
               <h2 className="h2">Alan – pomysłodawca Arizony.</h2>
               <p>„Na początku nie chodziło o biznes. Zaczęło się od tego, że po prostu podobał mi się klimat barber shopów.” Arizona od początku była czymś więcej niż nazwą – drogą i procesem. Pierwsze wieczory, kiedy chłopaki wpadali po pracy pograć w FIFĘ i pogadać, wyznaczyły kierunek: miejsce, do którego nie wpada się tylko po usługę.</p>
-              <p>Dziś to dwa salony, 15 barberów, Arizona Bar, smash burgery i nowy lokal otwarty 24 kwietnia 2026 – razem z odświeżonym logo, „prostym, konkretnym, bez zbędnych dodatków”.</p>
+              <p>Dziś to jeden z największych barbershopów w Polsce: dwa salony, 15 barberów, 600 m² w Wieluniu, Arizona Bar, smash burgery i nowy lokal otwarty 24 kwietnia 2026 – razem z odświeżonym logo, „prostym, konkretnym, bez zbędnych dodatków”.</p>
               <div className="btn-row"><Btn to="/beauty-business">Beauty Business</Btn><Btn to="/szkolenia-barberskie" variant="outline">Szkolenia</Btn></div>
             </div>
           </div>
         </section>
-        <div id="zespol"><Team title="Zespół Arizony." /></div>
+        <div id="zespol"><Team title="Poznaj ekspertów." /></div>
+        <Crew />
         <Experience />
         <LocationCards />
       </main>
@@ -63,14 +64,20 @@ export function Services() {
       </PageHero>
       <main id="main">
         <section className="section">
+          {(() => { const f = services.flatMap((g) => g.items).find((s) => s.featured); return f && (
+            <div className="container"><div className="featsvc">
+              <span className="featsvc__badge">Wyróżniona usługa</span>
+              <div><h2 className="h2">{f.name}</h2><p className="lead">{f.text}</p></div>
+              <div className="featsvc__side"><strong>{f.price}</strong><span><Icon name="clock" size={16} /> {f.time}</span><Btn href={BOOKSY.wielun} icon="calendar">Zarezerwuj</Btn></div>
+            </div></div>) })()}
           <div className="container pricelist">
             {services.map((g) => (
               <div className="pricelist__group" key={g.group}>
                 <h2 className="h3 gold">{g.group}</h2>
                 <ul>
                   {g.items.map((s) => (
-                    <li key={s.name}>
-                      <div className="pricelist__row"><h3>{s.name}</h3><span className="pricelist__dots" /><strong>{s.price}</strong></div>
+                    <li key={s.name} className={s.featured ? 'is-featured' : undefined}>
+                      <div className="pricelist__row"><h3>{s.name}{s.featured && <span className="tag">Premium</span>}</h3><span className="pricelist__dots" /><strong>{s.price}</strong></div>
                       <p className="muted">{s.text} <span className="pricelist__time"><Icon name="clock" size={14} /> {s.time}</span></p>
                     </li>
                   ))}
@@ -80,6 +87,7 @@ export function Services() {
             ))}
           </div>
         </section>
+        <TrichoBand />
         <CtaBand title="Podaruj wizytę w Arizonie." text="Voucher na strzyżenie, brodę albo pełne combo – idealny prezent." img={img('DSC09641')}>
           <Btn to="/vouchery">Kup voucher</Btn>
         </CtaBand>
@@ -195,6 +203,7 @@ export function Trainings() {
             </div>
           </div>
         </section>
+        <AcademyBand />
         <CtaBand title="Prowadzisz salon?" text="Audyt, szkolenia dla zespołu i mentoring dla właścicieli." img={img('DSC03591')}>
           <Btn to="/beauty-business">Beauty Business</Btn>
         </CtaBand>
@@ -303,22 +312,37 @@ export function Hair() {
   ]
   return (
     <>
-      <Seo title="Mezoterapia skóry głowy Wieluń – zabiegi na wypadanie włosów"
-        description="Zabiegi na skórę głowy w Arizonie: Derma Active Treatment, mezoterapia mikroigłowa i igłowa. Wsparcie przy przerzedzaniu i wypadaniu włosów. Wieluń."
+      <Seo title="Trycholog Wieluń – konsultacja trychologiczna i mezoterapia"
+        description="Konsultacja trychologiczna, badanie skóry głowy, mezoterapia i laser tulowy w Wieluniu. Skuteczne zabiegi na wypadanie i przerzedzanie włosów u mężczyzn."
         schema={[breadcrumbSchema(c), faqSchema(faq)]} />
-      <PageHero over="Zabiegi na skórę głowy" title="Odzyskaj włosy." crumbs={c} img={img('DSC07035')} pos="50% 40%"
-        text="Derma Active Treatment, mezoterapia mikroigłowa i igłowa – zabiegi dla mężczyzn, którzy chcą zatrzymać przerzedzanie włosów.">
+      <PageHero over="Trychologia · zabiegi na skórę głowy" title="Odzyskaj włosy." crumbs={c} img={img('DSC07035')} pos="50% 40%"
+        text="Konsultacja trychologiczna, badanie skóry głowy i terapia dobrana do Ciebie – dla mężczyzn, którzy chcą zatrzymać wypadanie i przerzedzanie włosów.">
         <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
+          <div className="container split">
+            <div>
+              <Overline>Krok 1</Overline>
+              <h2 className="h2">Konsultacja trychologiczna.</h2>
+              <p>Każdą terapię zaczynamy od konsultacji: wywiad, badanie skóry głowy i włosów (trichoskopia), ocena przyczyny wypadania. Na tej podstawie dostajesz plan zabiegów i pielęgnacji domowej.</p>
+              <ul className="checks">
+                {['Badanie skóry głowy i cebulek', 'Diagnoza przyczyny wypadania włosów', 'Plan terapii i pielęgnacji domowej', 'Kontrola efektów w trakcie serii'].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
+              </ul>
+              <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację trychologiczną</Btn>
+            </div>
+            <div className="split__img"><img src={img('DSC07035')} alt="Konsultacja trychologiczna – badanie skóry głowy" loading="lazy" /></div>
+          </div>
+        </section>
+        <section className="section section--alt">
           <div className="container">
+            <SectionHead over="Krok 2" title="Zabiegi na skórę głowy." />
             <div className="feat">
               {services.find((g) => g.group === 'Zabiegi na skórę głowy').items.map((s) => (
                 <div className="feat__item" key={s.name}><Icon name="shield" size={38} stroke={1.2} /><h2 className="h3">{s.name}</h2><p>{s.text}</p><strong className="gold">{s.price}</strong></div>
               ))}
             </div>
-            <p className="note">Zabiegi trychologiczne wykonuje Klinika Urody Beauty Vision (ten sam budynek, ul. św. Barbary 46) – rezerwacja przez Booksy Wieluń.</p>
+            <p className="note">Zabiegi trychologiczne wykonuje Klinika Urody Beauty Vision (ten sam budynek, ul. św. Barbary 46) – rezerwacja przez Booksy Wieluń. Cena konsultacji – do uzupełnienia.</p>
           </div>
         </section>
         <Faq items={faq} />
@@ -327,8 +351,73 @@ export function Hair() {
   )
 }
 
+/* ---------------- ARIZONA BAR ---------------- */
+const MONTHS = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień']
+export function Bar() {
+  const c = crumbs('Arizona Bar', '/arizona-bar')
+  const faq = [
+    { q: 'Kiedy jest otwarty Arizona Bar?', a: `${BAR.hours}. W tygodniu kawa i napoje dla klientów barbershopu.` },
+    { q: 'Gdzie jest wejście do baru?', a: BAR.address + '.' },
+    { q: 'Czy można zarezerwować bar na imprezę?', a: 'Tak – napisz do nas przez formularz kontaktowy (temat: Arizona Bar / wydarzenie).' },
+  ]
+  const years = [...new Set(events.map((e) => e.date.slice(0, 4)))]
+  return (
+    <>
+      <Seo title="Arizona Bar Wieluń – drinki, smash burger i wydarzenia"
+        description="Arizona Bar w Wieluniu: autorskie drinki, smash burgery, turnieje FIFA, beer pong, DJ-e i wieczory whisky. Kalendarz wydarzeń 2027. Pt–Sob 18–23."
+        schema={[breadcrumbSchema(c), faqSchema(faq), { '@type': 'BarOrPub', name: 'Arizona Bar', servesCuisine: 'Burgery', address: { '@type': 'PostalAddress', streetAddress: 'ul. św. Barbary 46B', addressLocality: 'Wieluń', postalCode: '98-300', addressCountry: 'PL' },
+          openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'], opens: '18:00', closes: '23:00' }] }]} />
+      <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
+        text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
+        <Btn href="#kalendarz" icon="calendar">Kalendarz wydarzeń</Btn>
+        <Btn to="/kontakt" variant="outline">Zarezerwuj bar</Btn>
+      </PageHero>
+      <main id="main">
+        <section className="section">
+          <div className="container split">
+            <div>
+              <Overline>Arizona Bar</Overline>
+              <h2 className="h2">Miejsce, w którym zostajesz dłużej.</h2>
+              <p>Bar powstał z wieczorów, kiedy chłopaki wpadali po pracy pograć w FIFĘ i pogadać. Dziś to osobna strefa z barem, smash burgerami i wydarzeniami dla całej społeczności Arizony.</p>
+              <ul className="checks">
+                <li><Icon name="clock" size={18} />{BAR.hours}</li>
+                <li><Icon name="pin" size={18} />{BAR.address}</li>
+                <li><Icon name="glass" size={18} />{BAR.drinks.join(' · ')}</li>
+                <li><Icon name="burger" size={18} />Smash burgery ze 100% wołowiny</li>
+              </ul>
+            </div>
+            <div className="split__img"><img src={img('DSC09688')} alt="Smash burger i drink w Arizona Bar Wieluń" loading="lazy" /></div>
+          </div>
+        </section>
+        <section className="section section--alt" id="kalendarz" aria-labelledby="cal-h">
+          <div className="container">
+            <SectionHead over="Kalendarz wydarzeń" title={`Wydarzenia ${years.join(' / ')}.`} text="Turnieje, imprezy, degustacje i akcje Arizona Local. Kalendarz uzupełniamy na bieżąco – wpadaj albo obserwuj nas na Instagramie." />
+            <h2 id="cal-h" className="sr-only">Kalendarz wydarzeń Arizona Bar</h2>
+            <ol className="events">
+              {events.map((e) => {
+                const d = new Date(e.date)
+                return (
+                  <li className="event" key={e.date + e.title}>
+                    <time dateTime={e.date} className="event__date"><b>{d.getDate()}</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></time>
+                    <div className="event__body"><span className="event__cat">{e.cat}</span><h3>{e.title}</h3><p className="muted">{e.text}</p></div>
+                    <Btn to="/kontakt" variant="outline-gold">Zapytaj</Btn>
+                  </li>
+                )
+              })}
+            </ol>
+            <p className="note">Makieta – przykładowe wydarzenia. W WordPress kalendarz z wtyczki (The Events Calendar), Alan dodaje wydarzenia 2027+ sam z panelu.</p>
+          </div>
+        </section>
+        <Faq items={faq} title="Arizona Bar – FAQ" />
+        <LocationCards />
+      </main>
+    </>
+  )
+}
+
 /* ---------------- GALERIA ---------------- */
-const gallery = ['DSC07310-2', 'DSC07663', 'DSC09525', 'DSC07282', 'DSC07555', 'DSC09688', 'DSC03749', 'DSC07021', 'DSC07556', 'DSC08715', 'DSC03784', 'DSC07138', 'DSC09641', 'DSC07541', 'DSC09607-2', 'DSC03721', 'DSC07581', 'DSC08736']
+const gallery = ['DSC07310-2', 'DSC07663', 'DSC09525', 'DSC07282', 'DSC07555', 'DSC09688', 'DSC03749', 'DSC07021', 'DSC07556', 'DSC08715', 'DSC03784', 'DSC07138', 'DSC09641', 'DSC07541', 'DSC09607-2', 'DSC03721', 'DSC07581', 'DSC08736',
+  'DSC03808', 'voucher-1', 'DSC07275', 'DSC03768', 'DSC09461', 'DSC03711', 'DSC07157', 'DSC03822', 'DSC07023', 'DSC03703', 'DSC01506', 'DSC03811']
 export function Gallery() {
   const c = crumbs('Galeria', '/galeria')
   return (
@@ -360,7 +449,7 @@ export function Shop() {
         <div className="container shop">
           <aside className="shop__side">
             <h2 className="h3">Kategorie</h2>
-            <ul>{[['Szkolenia', '#szkolenia'], ['Kosmetyki', '#kosmetyki'], ['Vouchery', '/vouchery'], ['Merch', '#kosmetyki']].map(([x, h]) => <li key={x}><a href={h}>{x}</a></li>)}</ul>
+            <ul>{[['Szkolenia', '#szkolenia'], ['Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '/vouchery']].map(([x, h]) => <li key={x}><a href={h}>{x}</a></li>)}</ul>
           </aside>
           <div>
             <div id="szkolenia" className="shop__group">
@@ -371,8 +460,11 @@ export function Shop() {
             <div id="kosmetyki" className="shop__group">
               <h2 className="h3">Kosmetyki</h2>
             </div>
-            <ProductCards />
-            <p className="note">Makieta – w WordPress lista produktów z WooCommerce. Brak zdjęć packshot – do dosłania przez Alana.</p>
+            <div className="soon">
+              <span className="soon__badge">Już w styczniu</span>
+              <p className="h3">Kosmetyki Arizony wjeżdżają do sklepu w styczniu.</p>
+              <p className="muted">Szampony, pomady, olejki i akcesoria – te same, których używamy na fotelu. Do tego czasu kupisz je na miejscu w salonie.</p>
+            </div>
           </div>
         </div>
       </main>
@@ -388,7 +480,7 @@ export function Vouchers() {
       <Seo title="Voucher do barbera – prezent dla mężczyzny | Arizona Barber Shop"
         description="Voucher podarunkowy do Arizona Barber Shop – strzyżenie, broda, combo lub dowolna kwota. Idealny prezent dla faceta. Wieluń i Praszka."
         schema={[breadcrumbSchema(c), { '@type': 'Product', name: 'Voucher podarunkowy Arizona Barber Shop', brand: SITE.name }]} />
-      <PageHero over="Vouchery" title="Prezent, który trafia." crumbs={c} img={img('DSC09641')} pos="50% 40%" />
+      <PageHero over="Vouchery" title="Prezent, który trafia." crumbs={c} img={img('voucher-1')} pos="50% 55%" />
       <main id="main" className="section">
         <div className="container split">
           <VoucherCard />
@@ -503,7 +595,7 @@ export function Contact() {
             </div>
             <div>
               <h2 className="h2">Napisz do nas.</h2>
-              <ContactForm topics={['Pytanie ogólne', 'Szkolenie barberskie', 'Beauty Business / mentoring', 'Praca', 'Voucher', 'Współpraca']} />
+              <ContactForm topics={['Pytanie ogólne', 'Szkolenie barberskie', 'Beauty Business / mentoring', 'Franczyza', 'Praca', 'Voucher', 'Arizona Bar / wydarzenie', 'Współpraca']} />
             </div>
           </div>
         </section>

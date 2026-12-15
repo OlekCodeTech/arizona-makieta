@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom'
 import { Header, Footer, ScrollToTop } from './components/ui'
 import Home from './pages/Home'
-import { About, Services, Location, Trainings, Join, Business, Hair, Gallery, Shop, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
+import { About, Services, Location, Trainings, Join, Business, Hair, Bar, Gallery, Shop, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
 
 // Struktura URL = docelowa struktura w WordPress (permalinki /%postname%/)
 export default function App() {
@@ -20,6 +20,7 @@ export default function App() {
         <Route path="/zostan-barberem" element={<Join />} />
         <Route path="/beauty-business" element={<Business />} />
         <Route path="/odzyskaj-wlosy" element={<Hair />} />
+        <Route path="/arizona-bar" element={<Bar />} />
         <Route path="/galeria" element={<Gallery />} />
         <Route path="/sklep" element={<Shop />} />
         <Route path="/vouchery" element={<Vouchers />} />

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon'
 import { Btn, Overline, SectionHead, Socials } from './ui'
-import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations } from '../data'
+import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, crew, services } from '../data'
 
 export function HomeHero() {
   const [i, setI] = useState(0)
@@ -17,6 +17,7 @@ export function HomeHero() {
         <Overline>Barbering · Bar · Burger · Community</Overline>
         <h1 className="h1 hero__title">Więcej niż<br />barbershop.</h1>
         <p className="hero__text">Profesjonalne strzyżenia, klimat Arizony, świetne jedzenie, dobry drink i ludzie z pasją. Barber shop w&nbsp;Wieluniu i&nbsp;Praszce.</p>
+        <p className="claim"><span aria-hidden="true">★</span> {SITE.claim} · 15 barberów · 600 m²</p>
         <div className="btn-row">
           <Btn href={BOOKSY.wielun} icon="calendar">Umów wizytę</Btn>
           <Btn to="/o-arizonie" variant="outline">Poznaj Arizonę</Btn>
@@ -135,8 +136,8 @@ export function ShopBanner() {
       <div className="container banner__in">
         <div className="banner__box">
           <Overline>Sklep Arizona</Overline>
-          <h2 id="shop-h" className="h2">Profesjonalne kosmetyki<br />i akcesoria.</h2>
-          <p className="lead">Sprawdzone produkty do włosów, brody i stylizacji – te same, których używamy na fotelu.</p>
+          <h2 id="shop-h" className="h2">Szkolenia, vouchery<br />i kosmetyki.</h2>
+          <p className="lead">Terminy szkoleń i vouchery kupisz online już teraz. Kosmetyki, których używamy na fotelu – w sklepie od stycznia.</p>
           <Btn to="/sklep">Przejdź do sklepu</Btn>
         </div>
       </div>
@@ -146,15 +147,9 @@ export function ShopBanner() {
 
 export function VoucherCard() {
   return (
-    <div className="vcard" aria-hidden="true">
-      <div className="vcard__in">
-        <span className="vcard__logo">Arizona</span>
-        <span className="vcard__sub">Barber Shop</span>
-        <span className="vcard__v">Voucher</span>
-        <span className="vcard__p">podarunkowy</span>
-      </div>
-      <div className="vcard__ribbon" />
-    </div>
+    <figure className="vphoto">
+      <img src={img('voucher-card')} alt="Voucher upominkowy Arizona Barber Shop w czarnej torbie prezentowej" loading="lazy" />
+    </figure>
   )
 }
 
@@ -258,6 +253,7 @@ export function BusinessCards() {
     <div className="bcards">
       {business.map((b, k) => (
         <article className={'bcard' + (b.wide ? ' bcard--wide' : '')} key={k}>
+          {b.img && <div className="bcard__img"><img src={b.img} alt={`${b.title} – Beauty Business Arizona`} loading="lazy" /></div>}
           <h3>{b.title}</h3>
           <p className="bcard__price">{b.old && <s>{b.old}</s>} {b.price} <small>{b.unit}</small></p>
           <p>{b.text}</p>
@@ -320,7 +316,7 @@ export function BookingBand({ first }) {
 const trainImgs = ['DSC03784', 'DSC03808', 'DSC03776', 'DSC03811', 'DSC03768', 'DSC03822', 'DSC03802', 'DSC03814']
 export const shopTrainings = [
   ...trainings.map((t, k) => ({ name: `${t.title} – ${t.tag.split(' · ')[0]}`, meta: t.tag, text: t.text, price: t.price, unit: t.unit, img: img(trainImgs[k]), cat: 'Szkolenie barberskie' })),
-  ...business.filter((b) => !b.wide).map((b, k) => ({ name: b.title, meta: 'Beauty Business', text: b.text, price: b.price, old: b.old, unit: b.unit, img: img(trainImgs[(k + 4) % trainImgs.length]), cat: 'Szkolenie / doradztwo' })),
+  ...business.filter((b) => !b.wide).map((b, k) => ({ name: b.title, meta: 'Beauty Business', text: b.text, price: b.price, old: b.old, unit: b.unit, img: b.img || img(trainImgs[(k + 4) % trainImgs.length]), cat: 'Beauty Business' })),
 ]
 
 export function TrainingProducts() {
@@ -336,5 +332,76 @@ export function TrainingProducts() {
         </article>
       ))}
     </div>
+  )
+}
+
+export function AcademyBand() {
+  return (
+    <section className="academy" aria-labelledby="acad-h">
+      <img src={img('DSC03784')} alt="" className="academy__bg" loading="lazy" />
+      <div className="container academy__grid">
+        <div>
+          <Overline>Arizona Academy</Overline>
+          <h2 id="acad-h" className="h2 h2--xl">Naucz się<br />od najlepszych.</h2>
+          <p className="lead">Szkolenia barberskie 1:1 i w duecie prowadzone w jednym z największych barbershopów w Polsce. Fade, broda, nożyczki, pigmentacja – praktyka na modelach i korekta każdego ruchu.</p>
+          <div className="btn-row">
+            <Btn to="/szkolenia-barberskie">Zobacz szkolenia</Btn>
+            <Btn to="/sklep#szkolenia" variant="outline" icon="cart">Kup termin</Btn>
+          </div>
+        </div>
+        <ul className="academy__list">
+          {trainings.map((t, k) => (
+            <li key={k} className={t.featured ? 'is-featured' : ''}>
+              <span className="academy__tag">{t.tag}</span>
+              <strong>{t.title}</strong>
+              <span className="academy__price">{t.price} <small>{t.unit}</small></span>
+            </li>
+          ))}
+          <li className="academy__biz"><Link to="/beauty-business">Prowadzisz salon? <b>Beauty Business</b> – audyt, mentoring, szkolenia zespołu <Icon name="arrow" size={16} /></Link></li>
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function TrichoBand() {
+  const items = services.find((g) => g.group === 'Zabiegi na skórę głowy').items
+  return (
+    <section className="tricho" aria-labelledby="tri-h">
+      <div className="container tricho__grid">
+        <div className="tricho__img"><img src={img('DSC07035')} alt="Konsultacja trychologiczna skóry głowy w Arizonie" loading="lazy" /></div>
+        <div>
+          <Overline>Trychologia · Odzyskaj włosy</Overline>
+          <h2 id="tri-h" className="h2">Konsultacja trychologiczna i zabiegi na skórę głowy.</h2>
+          <p className="lead">Przerzedzanie, wypadanie, łupież, przetłuszczanie? Zaczynamy od konsultacji trychologicznej i badania skóry głowy, potem dobieramy terapię.</p>
+          <ul className="tricho__list">
+            <li><Icon name="shield" size={20} /><span>Konsultacja trychologiczna</span><strong>xx zł</strong></li>
+            {items.map((s) => <li key={s.name}><Icon name="check" size={20} /><span>{s.name}</span><strong>{s.price}</strong></li>)}
+          </ul>
+          <div className="btn-row">
+            <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację</Btn>
+            <Btn to="/odzyskaj-wlosy" variant="outline">Więcej o trychologii</Btn>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Crew() {
+  return (
+    <section className="section crew" aria-labelledby="crew-h">
+      <div className="container">
+        <SectionHead over="Zespół Arizony" title="Ludzie, którzy tworzą to miejsce." text="Recepcja, bar i Klinika Urody Beauty Vision – cała ekipa pod jednym dachem." />
+        <div className="crew__grid">
+          {crew.map((p) => (
+            <figure className="person person--sm" key={p.name}>
+              <img src={p.img} alt={`${p.name} – zespół Arizona Barber Shop i Kliniki Urody Beauty Vision`} loading="lazy" />
+              <figcaption><strong>{p.name}</strong></figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }

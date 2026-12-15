@@ -1,6 +1,6 @@
 import Seo, { orgSchema, barberSchema } from '../components/Seo'
 import { LocationCards } from '../components/ui'
-import { HomeHero, Tiles, Experience, History, Team, BookingBand, ShopBanner, Voucher, SocialStrip, Knowledge } from '../components/blocks'
+import { HomeHero, Tiles, Experience, History, Team, BookingBand, AcademyBand, TrichoBand, ShopBanner, Voucher, SocialStrip, Knowledge } from '../components/blocks'
 import { locations, SITE } from '../data'
 
 export default function Home() {
@@ -18,10 +18,12 @@ export default function Home() {
       <HomeHero />
       <main id="main">
         <Tiles />
+        <AcademyBand />
         <Experience />
         <History />
         <Team />
         <BookingBand />
+        <TrichoBand />
         <ShopBanner />
         <Voucher />
         <SocialStrip />
