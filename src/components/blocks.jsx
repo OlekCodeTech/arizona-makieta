@@ -35,16 +35,20 @@ export function Tiles() {
   return (
     <section className="tiles" aria-label="Na skróty">
       <div className="container tiles__grid">
-        {tiles.map((t) => (
-          <Link to={t.href} className="tile" key={t.title}>
+        {tiles.map((t) => {
+          const ext = t.href.startsWith('http')
+          const inner = (<>
             <img src={t.img} alt="" loading="lazy" />
             <div className="tile__body">
               <Icon name={t.icon} size={34} stroke={1.3} />
               <div><h2 className="tile__title">{t.title}</h2><p>{t.text}</p></div>
               <span className="tile__go"><Icon name="arrow" size={16} /></span>
             </div>
-          </Link>
-        ))}
+          </>)
+          return ext
+            ? <a href={t.href} target="_blank" rel="noopener" className="tile" key={t.title}>{inner}</a>
+            : <Link to={t.href} className="tile" key={t.title}>{inner}</Link>
+        })}
       </div>
     </section>
   )
@@ -98,7 +102,13 @@ const bookFor = (p, city) => (locations.find((l) => l.city === (city && p.where.
 export function Team({ title = 'Poznaj ekspertów.', city }) {
   const people = city ? team.filter((p) => p.where.includes(city)) : team
   const ref = useRef(null)
-  const go = (d) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.8, behavior: 'smooth' })
+  const go = (d) => {
+    const el = ref.current; if (!el) return
+    const max = el.scrollWidth - el.clientWidth - 4
+    if (d > 0 && el.scrollLeft >= max) return el.scrollTo({ left: 0, behavior: 'smooth' })
+    if (d < 0 && el.scrollLeft <= 4) return el.scrollTo({ left: max + 4, behavior: 'smooth' })
+    el.scrollBy({ left: d * el.clientWidth * 0.8, behavior: 'smooth' })
+  }
   return (
     <section className="team" aria-labelledby="team-h">
       <div className="container team__grid">
@@ -241,7 +251,7 @@ export function TrainingCards() {
           <h3 className="pcard__title">{t.title}</h3>
           <p className="pcard__price">{t.price} <small>{t.unit}</small></p>
           <p className="pcard__text">{t.text}</p>
-          <Btn to="/kontakt" variant={t.featured ? 'gold' : 'outline-gold'}>Zapisz się</Btn>
+          <Btn to="/kontakt?temat=Szkolenie barberskie" variant={t.featured ? 'gold' : 'outline-gold'}>Zapisz się</Btn>
         </article>
       ))}
     </div>
@@ -328,7 +338,7 @@ export function TrainingProducts() {
           <h3>{p.name}</h3>
           <p className="muted">{p.meta}</p>
           <p className="prod__text">{p.text}</p>
-          <div className="prod__foot"><strong>{p.old && <s>{p.old}</s>} {p.price}{p.unit && <small> {p.unit}</small>}</strong><button className="btn btn--outline-gold btn--sm">Kup termin<Icon name="cart" size={16} /></button></div>
+          <div className="prod__foot"><strong>{p.old && <s>{p.old}</s>} {p.price}{p.unit && <small> {p.unit}</small>}</strong><Link to={`/kontakt?temat=${p.cat === 'Beauty Business' ? 'Beauty Business / mentoring' : 'Szkolenie barberskie'}`} className="btn btn--outline-gold btn--sm">Kup termin<Icon name="cart" size={16} /></Link></div>
         </article>
       ))}
     </div>
@@ -375,11 +385,10 @@ export function TrichoBand() {
           <h2 id="tri-h" className="h2">Konsultacja trychologiczna i zabiegi na skórę głowy.</h2>
           <p className="lead">Przerzedzanie, wypadanie, łupież, przetłuszczanie? Zaczynamy od konsultacji trychologicznej i badania skóry głowy, potem dobieramy terapię.</p>
           <ul className="tricho__list">
-            <li><Icon name="shield" size={20} /><span>Konsultacja trychologiczna</span><strong>xx zł</strong></li>
-            {items.map((s) => <li key={s.name}><Icon name="check" size={20} /><span>{s.name}</span><strong>{s.price}</strong></li>)}
+            {items.map((s, k) => <li key={s.name}><Icon name={k ? 'check' : 'shield'} size={20} /><span>{s.name}</span><strong>{s.price}</strong></li>)}
           </ul>
           <div className="btn-row">
-            <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację</Btn>
+            <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację na Booksy</Btn>
             <Btn to="/odzyskaj-wlosy" variant="outline">Więcej o trychologii</Btn>
           </div>
         </div>
@@ -395,7 +404,7 @@ export function Crew() {
         <SectionHead over="Zespół Arizony" title="Ludzie, którzy tworzą to miejsce." text="Recepcja, bar i Klinika Urody Beauty Vision – cała ekipa pod jednym dachem." />
         <div className="crew__grid">
           {crew.map((p) => (
-            <figure className="person person--sm" key={p.name}>
+            <figure className={'person person--sm' + (p.booksy ? ' person--avatar' : '')} key={p.name}>
               <img src={p.img} alt={`${p.name} – zespół Arizona Barber Shop i Kliniki Urody Beauty Vision`} loading="lazy" />
               <figcaption><strong>{p.name}</strong></figcaption>
             </figure>

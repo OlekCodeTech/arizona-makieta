@@ -593,3 +593,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .mainnav a { white-space: nowrap; }
 @media (min-width: 1025px) and (max-width: 1360px) { .mainnav ul { gap: 18px; } .mainnav a { letter-spacing: .08em; } }
+.form--sent { justify-items: start; color: var(--gold); }
+.form--sent p { margin: 0; }

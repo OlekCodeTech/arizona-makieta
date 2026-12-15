@@ -64,6 +64,7 @@ export const services = [
     { name: 'Strzyżenie / combo w niedzielę', time: '30 min / 1 h', price: '80 / 150 zł', text: 'Wieluń – wizyty niedzielne.' },
   ]},
   { group: 'Zabiegi na skórę głowy', items: [
+    { name: 'Konsultacja trychologiczna', price: '250 zł', text: 'Wywiad, badanie skóry głowy i włosów, diagnoza przyczyny wypadania i plan terapii. Rezerwacja przez Booksy.' },
     { name: 'Derma Active Treatment', time: '1 h', price: '350 zł', text: 'Mezoterapia bezigłowa wzmacniająca skórę głowy i cebulki.' },
     { name: 'Mezoterapia mikroigłowa', time: '1 h', price: '320 zł', text: 'Pobudzenie wzrostu i wzmocnienie włosów.' },
     { name: 'Mezoterapia igłowa', time: '1 h', price: '600 zł', text: 'Terapia peptydowa przeciw wypadaniu włosów.' },
@@ -78,7 +79,7 @@ export const heroSlides = [
 ]
 
 export const tiles = [
-  { icon: 'calendar', title: 'Umów wizytę', text: 'Strzyżenie, broda, pielęgnacja.', img: img('DSC07663'), href: '/kontakt' },
+  { icon: 'calendar', title: 'Umów wizytę', text: 'Strzyżenie, broda, pielęgnacja.', img: img('DSC07663'), href: BOOKSY.wielun },
   { icon: 'cap', title: 'Arizona Academy', text: 'Szkolenia barberskie 1:1 i w duecie.', img: img('DSC03703'), href: '/szkolenia-barberskie' },
   { icon: 'team', title: 'Zostań barberem', text: 'Dołącz do naszego zespołu.', img: img('DSC03776'), href: '/zostan-barberem' },
   { icon: 'chart', title: 'Beauty Business', text: 'Audyt, mentoring, rozwój salonu.', img: img('DSC03591'), href: '/beauty-business' },
@@ -106,14 +107,20 @@ export const team = [
   { name: 'Alan', gen: 'Alana', role: 'Założyciel · Barber', img: `${BASE}img/team/alan.jpg`, where: ['Wieluń', 'Praszka'] },
   { name: 'Łukasz', gen: 'Łukasza', role: 'Barber', img: `${BASE}img/team/lukasz.jpg`, where: ['Wieluń'] },
   { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: `${BASE}img/team/dawid.jpg`, where: ['Wieluń', 'Praszka'] },
-  { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: `${BASE}img/team/dawid-k.jpg`, where: ['Wieluń'] },
+  { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: `${BASE}img/team/dawid-k.jpg`, where: ['Wieluń', 'Praszka'] },
   { name: 'Franek', gen: 'Franka', role: 'Barber', img: `${BASE}img/team/franek.jpg`, where: ['Wieluń'] },
   { name: 'Kosta', gen: 'Kosty', role: 'Barber', img: `${BASE}img/team/kosta.jpg`, where: ['Praszka'], ig: 'https://www.instagram.com/ellinascutzz/' },
 ]
 
 // Zespół Arizony / Kliniki Urody Beauty Vision – zdjęcia z sesji (role do potwierdzenia z Alanem)
-export const crew = ['Aleksandra', 'Ania', 'Dominika', 'Gosia', 'Jola', 'Justyna', 'Klaudia M', 'Klaudia S', 'Milena', 'Oliwia']
-  .map((name) => ({ name, img: `${BASE}img/team/${name.toLowerCase().replace(' ', '-')}.jpg` }))
+export const crew = [
+  ...['Aleksandra', 'Ania', 'Dominika', 'Gosia', 'Jola', 'Justyna', 'Klaudia M', 'Klaudia S', 'Milena', 'Oliwia']
+    .map((name) => ({ name, img: `${BASE}img/team/${name.toLowerCase().replace(' ', '-')}.jpg` })),
+  // brak zdjęć z sesji – awatary z Booksy Wieluń (200 px), do podmiany
+  ...[['Dr Klaudia Kowalczyk', 'dr-klaudia'], ['Paulina', 'paulina'], ['Klaudia K', 'klaudia-k'], ['Klaudia', 'klaudia'], ['Dariusz', 'dariusz'], ['Martyna', 'martyna'], ['Monika', 'monika'],
+    ['Małgorzata', 'malgorzata'], ['Daria K', 'daria-k'], ['Marta', 'marta'], ['Dominika R', 'dominika-r'], ['Daria', 'daria'], ['Natalia', 'natalia'], ['Izabela', 'izabela']]
+    .map(([name, f]) => ({ name, img: `${BASE}img/team/b-${f}.jpg`, booksy: true })),
+]
 
 // Z PDF „Szkolenia barberskie” od Alana
 export const trainings = [

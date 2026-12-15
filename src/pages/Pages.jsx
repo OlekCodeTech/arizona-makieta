@@ -1,4 +1,5 @@
-import { Link, useParams, Navigate } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams, Navigate, useSearchParams } from 'react-router-dom'
 import Seo, { breadcrumbSchema, barberSchema, faqSchema, courseSchema, orgSchema } from '../components/Seo'
 import { PageHero, SectionHead, Btn, Faq, CtaBand, LocationCards, Overline } from '../components/ui'
 import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings, AcademyBand, TrichoBand, Crew } from '../components/blocks'
@@ -78,7 +79,7 @@ export function Services() {
                   {g.items.map((s) => (
                     <li key={s.name} className={s.featured ? 'is-featured' : undefined}>
                       <div className="pricelist__row"><h3>{s.name}{s.featured && <span className="tag">Premium</span>}</h3><span className="pricelist__dots" /><strong>{s.price}</strong></div>
-                      <p className="muted">{s.text} <span className="pricelist__time"><Icon name="clock" size={14} /> {s.time}</span></p>
+                      <p className="muted">{s.text} {s.time && <span className="pricelist__time"><Icon name="clock" size={14} /> {s.time}</span>}</p>
                     </li>
                   ))}
                 </ul>
@@ -177,7 +178,7 @@ export function Trainings() {
         schema={[breadcrumbSchema(c), faqSchema(trainFaq), ...trainings.map(courseSchema)]} />
       <PageHero over="Arizona Academy" title="Szkolenia barberskie." crumbs={c} img={img('DSC03703')} pos="50% 60%"
         text="Kameralne szkolenia praktyczne: 1:1 lub maksymalnie 2 osoby. Pracujesz na modelach, a trener koryguje każdy ruch.">
-        <Btn to="/kontakt">Zapisz się na szkolenie</Btn>
+        <Btn to="/kontakt?temat=Szkolenie barberskie">Zapisz się na szkolenie</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
@@ -275,7 +276,7 @@ export function Business() {
         schema={[breadcrumbSchema(c), faqSchema(bizFaq)]} />
       <PageHero over="Beauty Business" title="Rozwijaj salon, nie tylko fryzury." crumbs={c} img={img('DSC03582')} pos="50% 45%"
         text="Wiedza z prowadzenia dwóch barbershopów, akademii i marki Arizona – przełożona na Twój biznes.">
-        <Btn to="/kontakt">Umów konsultację</Btn>
+        <Btn to="/kontakt?temat=Beauty Business / mentoring">Umów konsultację</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
@@ -293,7 +294,7 @@ export function Business() {
               <ul className="checks">
                 {['Zespół i system wynagrodzeń', 'Cennik i rentowność usług', 'Organizacja pracy i grafik', 'Marketing, marka i social media', 'Sprzedaż produktów i retencja klientów', 'Strategia rozwoju i kolejne lokalizacje'].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
               </ul>
-              <Btn to="/kontakt">Porozmawiajmy</Btn>
+              <Btn to="/kontakt?temat=Beauty Business / mentoring">Porozmawiajmy</Btn>
             </div>
           </div>
         </section>
@@ -329,7 +330,7 @@ export function Hair() {
               <ul className="checks">
                 {['Badanie skóry głowy i cebulek', 'Diagnoza przyczyny wypadania włosów', 'Plan terapii i pielęgnacji domowej', 'Kontrola efektów w trakcie serii'].map((x) => <li key={x}><Icon name="check" size={18} />{x}</li>)}
               </ul>
-              <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację trychologiczną</Btn>
+              <Btn href={BOOKSY.wielun} icon="calendar">Umów konsultację – 250 zł (Booksy)</Btn>
             </div>
             <div className="split__img"><img src={img('DSC07035')} alt="Konsultacja trychologiczna – badanie skóry głowy" loading="lazy" /></div>
           </div>
@@ -342,7 +343,7 @@ export function Hair() {
                 <div className="feat__item" key={s.name}><Icon name="shield" size={38} stroke={1.2} /><h2 className="h3">{s.name}</h2><p>{s.text}</p><strong className="gold">{s.price}</strong></div>
               ))}
             </div>
-            <p className="note">Zabiegi trychologiczne wykonuje Klinika Urody Beauty Vision (ten sam budynek, ul. św. Barbary 46) – rezerwacja przez Booksy Wieluń. Cena konsultacji – do uzupełnienia.</p>
+            <p className="note">Zabiegi trychologiczne wykonuje Klinika Urody Beauty Vision (ten sam budynek, ul. św. Barbary 46) – rezerwacja przez Booksy Wieluń.</p>
           </div>
         </section>
         <Faq items={faq} />
@@ -370,7 +371,7 @@ export function Bar() {
       <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
         text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
         <Btn href="#kalendarz" icon="calendar">Kalendarz wydarzeń</Btn>
-        <Btn to="/kontakt" variant="outline">Zarezerwuj bar</Btn>
+        <Btn to="/kontakt?temat=Arizona Bar / wydarzenie" variant="outline">Zarezerwuj bar</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
@@ -400,7 +401,7 @@ export function Bar() {
                   <li className="event" key={e.date + e.title}>
                     <time dateTime={e.date} className="event__date"><b>{d.getDate()}</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></time>
                     <div className="event__body"><span className="event__cat">{e.cat}</span><h3>{e.title}</h3><p className="muted">{e.text}</p></div>
-                    <Btn to="/kontakt" variant="outline-gold">Zapytaj</Btn>
+                    <Btn to="/kontakt?temat=Arizona Bar / wydarzenie" variant="outline-gold">Zapytaj</Btn>
                   </li>
                 )
               })}
@@ -449,7 +450,7 @@ export function Shop() {
         <div className="container shop">
           <aside className="shop__side">
             <h2 className="h3">Kategorie</h2>
-            <ul>{[['Szkolenia', '#szkolenia'], ['Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '/vouchery']].map(([x, h]) => <li key={x}><a href={h}>{x}</a></li>)}</ul>
+            <ul>{[['Szkolenia', '#szkolenia'], ['Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '/vouchery']].map(([x, h]) => <li key={x}>{h.startsWith('/') ? <Link to={h}>{x}</Link> : <a href={h}>{x}</a>}</li>)}</ul>
           </aside>
           <div>
             <div id="szkolenia" className="shop__group">
@@ -495,7 +496,7 @@ export function Vouchers() {
               <li><Icon name="check" size={18} />Wersja elektroniczna PDF od razu na maila</li>
               <li><Icon name="check" size={18} />Ważny 6 miesięcy w Wieluniu i Praszce</li>
             </ul>
-            <Btn href="#">Kup voucher</Btn>
+            <Btn to="/kontakt?temat=Voucher" icon="gift">Zamów voucher</Btn>
             <p className="note">Opcje, ceny i ważność – do potwierdzenia.</p>
           </div>
         </div>
@@ -554,14 +555,20 @@ export function Post() {
 
 /* ---------------- KONTAKT ---------------- */
 export function ContactForm({ topics, withFile }) {
+  const [params] = useSearchParams()
+  const pre = params.get('temat')
+  const ref = useRef(null)
+  const [sent, setSent] = useState(false)
+  useEffect(() => { if (pre && ref.current) setTimeout(() => ref.current.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150) }, [pre])
+  if (sent) return <div className="form form--sent" ref={ref}><Icon name="check" size={40} /><p className="h3">Dzięki, wiadomość wysłana!</p><p className="muted">Odezwiemy się najszybciej jak to możliwe. (Makieta – w WordPress formularz wysyła maila.)</p></div>
   return (
-    <form className="form" onSubmit={(e) => e.preventDefault()}>
+    <form className="form" id="formularz" ref={ref} onSubmit={(e) => { e.preventDefault(); setSent(true) }}>
       <label>Imię i nazwisko<input required autoComplete="name" /></label>
       <div className="form__row">
         <label>Telefon<input type="tel" autoComplete="tel" /></label>
         <label>E-mail<input type="email" required autoComplete="email" /></label>
       </div>
-      <label>Temat<select>{topics.map((t) => <option key={t}>{t}</option>)}</select></label>
+      <label>Temat<select defaultValue={topics.includes(pre) ? pre : undefined}>{topics.map((t) => <option key={t}>{t}</option>)}</select></label>
       <label>Wiadomość<textarea rows={5} /></label>
       {withFile && <label>CV / portfolio<input type="file" /></label>}
       <label className="form__check"><input type="checkbox" required /> Akceptuję politykę prywatności.</label>

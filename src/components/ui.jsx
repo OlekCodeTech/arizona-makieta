@@ -14,7 +14,7 @@ export function Logo({ small }) {
 export function Btn({ to, href, children, variant = 'gold', icon = 'arrow', ...rest }) {
   const cls = `btn btn--${variant}`
   const inner = <>{children}{icon && <Icon name={icon} size={18} />}</>
-  if (to) return <Link to={to} className={cls} {...rest}>{inner}</Link>
+  if (to || href?.startsWith('/')) return <Link to={to || href} className={cls} {...rest}>{inner}</Link>
   return <a href={href} className={cls} target={href?.startsWith('http') ? '_blank' : undefined} rel="noopener" {...rest}>{inner}</a>
 }
 
@@ -211,7 +211,10 @@ export function CtaBand({ title, text, children, img }) {
 }
 
 export function ScrollToTop() {
-  const { pathname } = useLocation()
-  useEffect(() => { window.scrollTo(0, 0) }, [pathname])
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    if (hash) { const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 120); return () => clearTimeout(t) }
+    window.scrollTo(0, 0)
+  }, [pathname, hash])
   return null
 }
