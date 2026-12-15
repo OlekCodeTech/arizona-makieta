@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Icon from '../Icon'
+import { useCart, pln, toNum } from '../cart'
 import { Btn, Overline, SectionHead, Socials } from './ui'
 import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, crew, services } from '../data'
 
@@ -276,12 +277,12 @@ export function BusinessCards() {
 export function ProductCards() {
   return (
     <div className="prods">
-      {products.map((p, k) => (
-        <article className="prod" key={k}>
-          <div className="prod__img"><span>Reuzel</span><small>zdjęcie produktu</small></div>
+      {products.map((p) => (
+        <article className="prod" key={p.id}>
+          <div className="prod__img"><span>{p.brand}</span><small>zdjęcie produktu</small></div>
           <h3>{p.name}</h3>
           <p className="muted">{p.meta}</p>
-          <div className="prod__foot"><strong>{p.price}</strong><button className="btn btn--outline-gold btn--sm">Do koszyka<Icon name="cart" size={16} /></button></div>
+          <div className="prod__foot"><strong>{pln(p.price)}</strong><AddToCart p={p} /></div>
         </article>
       ))}
     </div>
@@ -324,10 +325,16 @@ export function BookingBand({ first }) {
 }
 
 const trainImgs = ['DSC03784', 'DSC03808', 'DSC03776', 'DSC03811', 'DSC03768', 'DSC03822', 'DSC03802', 'DSC03814']
+const slug = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
 export const shopTrainings = [
-  ...trainings.map((t, k) => ({ name: `${t.title} – ${t.tag.split(' · ')[0]}`, meta: t.tag, text: t.text, price: t.price, unit: t.unit, img: img(trainImgs[k]), cat: 'Szkolenie barberskie' })),
-  ...business.filter((b) => !b.wide).map((b, k) => ({ name: b.title, meta: 'Beauty Business', text: b.text, price: b.price, old: b.old, unit: b.unit, img: b.img || img(trainImgs[(k + 4) % trainImgs.length]), cat: 'Beauty Business' })),
+  ...trainings.map((t, k) => ({ id: 'szk-' + slug(t.title + ' ' + t.tag), name: `${t.title} – ${t.tag.split(' · ')[0]}`, meta: t.tag, text: t.text, price: toNum(t.price), unit: t.unit, img: img(trainImgs[k]), cat: 'Szkolenie barberskie' })),
+  ...business.filter((b) => !b.wide).map((b, k) => ({ id: 'bb-' + slug(b.title), name: b.title, meta: 'Beauty Business', text: b.text, price: toNum(b.price), old: b.old, unit: b.unit, img: b.img || img(trainImgs[(k + 4) % trainImgs.length]), cat: 'Beauty Business' })),
 ]
+
+export function AddToCart({ p, label = 'Do koszyka', size = 'sm' }) {
+  const { add } = useCart()
+  return <button type="button" className={`btn btn--outline-gold btn--${size}`} onClick={() => add(p)}>{label}<Icon name="cart" size={16} /></button>
+}
 
 export function TrainingProducts() {
   return (
@@ -338,7 +345,7 @@ export function TrainingProducts() {
           <h3>{p.name}</h3>
           <p className="muted">{p.meta}</p>
           <p className="prod__text">{p.text}</p>
-          <div className="prod__foot"><strong>{p.old && <s>{p.old}</s>} {p.price}{p.unit && <small> {p.unit}</small>}</strong><Link to={`/kontakt?temat=${p.cat === 'Beauty Business' ? 'Beauty Business / mentoring' : 'Szkolenie barberskie'}`} className="btn btn--outline-gold btn--sm">Kup termin<Icon name="cart" size={16} /></Link></div>
+          <div className="prod__foot"><strong>{p.old && <s>{p.old}</s>} {pln(p.price)}{p.unit && <small> {p.unit}</small>}</strong><AddToCart p={p} /></div>
         </article>
       ))}
     </div>

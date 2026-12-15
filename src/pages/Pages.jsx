@@ -4,9 +4,51 @@ import Seo, { breadcrumbSchema, barberSchema, faqSchema, courseSchema, orgSchema
 import { PageHero, SectionHead, Btn, Faq, CtaBand, LocationCards, Overline } from '../components/ui'
 import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings, AcademyBand, TrichoBand, Crew } from '../components/blocks'
 import Icon from '../Icon'
-import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events } from '../data'
+import { useCart, pln } from '../cart'
+import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events, VOUCHERS, COSMETICS_LIVE } from '../data'
 
 const crumbs = (name, href) => [{ name, href }]
+
+function VoucherPicker() {
+  const { add } = useCart()
+  const [sel, setSel] = useState('combo')
+  const [amount, setAmount] = useState(150)
+  const [to, setTo] = useState('')
+  const v = VOUCHERS.find((x) => x.id === sel)
+  const price = v.price ?? Math.max(v.min, Number(amount) || 0)
+  const buy = () => add({
+    id: `voucher-${sel}-${price}-${to.trim().toLowerCase()}`, cat: 'Voucher', img: img('voucher-card'),
+    name: `Voucher: ${v.name}${v.price ? '' : ' ' + pln(price)}`, meta: to.trim() ? `Dla: ${to.trim()}` : 'E-voucher PDF', price,
+  })
+  return (
+    <>
+      <div className="vopts">
+        {VOUCHERS.map((x) => (
+          <label key={x.id} className={'vopt' + (sel === x.id ? ' is-on' : '')}>
+            <input type="radio" name="v" checked={sel === x.id} onChange={() => setSel(x.id)} />
+            <span>{x.name}</span>
+            {x.price ? <strong>{pln(x.price)}</strong> : <strong>od {pln(x.min)}</strong>}
+          </label>
+        ))}
+      </div>
+      {!v.price && (
+        <label className="vfield">Kwota vouchera (zł)
+          <input type="number" min={v.min} step="10" value={amount} onChange={(e) => setAmount(e.target.value)} />
+        </label>
+      )}
+      <label className="vfield">Dla kogo? <small>(opcjonalnie – imię na voucherze)</small>
+        <input type="text" value={to} maxLength={40} onChange={(e) => setTo(e.target.value)} placeholder="np. Tomek" />
+      </label>
+      <ul className="checks">
+        <li><Icon name="check" size={18} />Wersja elektroniczna PDF od razu na maila</li>
+        <li><Icon name="check" size={18} />Ważny 6 miesięcy w Wieluniu i Praszce</li>
+      </ul>
+      <div className="btn-row">
+        <button type="button" className="btn btn--gold" onClick={buy}>Dodaj do koszyka – {pln(price)}<Icon name="cart" size={18} /></button>
+      </div>
+    </>
+  )
+}
 
 /* ---------------- O ARIZONIE ---------------- */
 export function About() {
@@ -444,13 +486,13 @@ export function Shop() {
       <Seo title="Sklep barberski – kosmetyki do włosów i brody | Arizona"
         description="Kosmetyki do włosów i brody, szampony, pomady oraz szkolenia barberskie i vouchery. Sklep internetowy Arizona Barber Shop."
         schema={[breadcrumbSchema(c), ...shopTrainings.map((t) => ({ '@type': 'Product', name: t.name, description: t.text, image: SITE.url + t.img, brand: { '@type': 'Brand', name: 'Arizona Academy' },
-          offers: { '@type': 'Offer', priceCurrency: 'PLN', price: t.price.replace(/[^0-9]/g, ''), availability: 'https://schema.org/InStock', url: SITE.url + '/sklep/' } }))]} />
+          offers: { '@type': 'Offer', priceCurrency: 'PLN', price: String(t.price), availability: 'https://schema.org/InStock', url: SITE.url + '/sklep/' } }))]} />
       <PageHero over="Sklep Arizona" title="Kosmetyki, szkolenia, vouchery." crumbs={c} img={img('DSC03721')} pos="50% 50%" text="Szkolenia barberskie, kosmetyki, których używamy na fotelu, i vouchery." />
       <main id="main" className="section">
         <div className="container shop">
           <aside className="shop__side">
             <h2 className="h3">Kategorie</h2>
-            <ul>{[['Szkolenia', '#szkolenia'], ['Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '/vouchery']].map(([x, h]) => <li key={x}>{h.startsWith('/') ? <Link to={h}>{x}</Link> : <a href={h}>{x}</a>}</li>)}</ul>
+            <ul>{[['Szkolenia', '#szkolenia'], [COSMETICS_LIVE ? 'Kosmetyki' : 'Kosmetyki (styczeń)', '#kosmetyki'], ['Vouchery', '#vouchery']].map(([x, h]) => <li key={x}>{h.startsWith('/') ? <Link to={h}>{x}</Link> : <a href={h}>{x}</a>}</li>)}</ul>
           </aside>
           <div>
             <div id="szkolenia" className="shop__group">
@@ -461,10 +503,21 @@ export function Shop() {
             <div id="kosmetyki" className="shop__group">
               <h2 className="h3">Kosmetyki</h2>
             </div>
-            <div className="soon">
-              <span className="soon__badge">Już w styczniu</span>
-              <p className="h3">Kosmetyki Arizony wjeżdżają do sklepu w styczniu.</p>
-              <p className="muted">Szampony, pomady, olejki i akcesoria – te same, których używamy na fotelu. Do tego czasu kupisz je na miejscu w salonie.</p>
+            {COSMETICS_LIVE ? (
+              <>
+                <p className="muted shop__lead">Szampony, pomady, olejki – te same, których używamy na fotelu. Wysyłka InPost albo odbiór w salonie.</p>
+                <ProductCards />
+              </>
+            ) : (
+              <div className="soon">
+                <span className="soon__badge">Już w styczniu</span>
+                <p className="h3">Kosmetyki Arizony wjeżdżają do sklepu po Nowym Roku.</p>
+                <p className="muted">Szampony, pomady, olejki i akcesoria – te same, których używamy na fotelu. Do tego czasu kupisz je na miejscu w salonie.</p>
+              </div>
+            )}
+            <div id="vouchery" className="shop__group">
+              <h2 className="h3">Vouchery</h2>
+              <p className="muted">Voucher na strzyżenie, combo albo dowolną kwotę – PDF na maila od razu po opłaceniu. <Link to="/vouchery" className="gold">Wybierz voucher →</Link></p>
             </div>
           </div>
         </div>
@@ -487,17 +540,8 @@ export function Vouchers() {
           <VoucherCard />
           <div>
             <h2 className="h2">Wybierz voucher.</h2>
-            <div className="vopts">
-              {['Strzyżenie męskie', 'Combo włosy + broda', 'Dowolna kwota'].map((x, k) => (
-                <label key={x} className="vopt"><input type="radio" name="v" defaultChecked={k === 1} /><span>{x}</span><strong>{k === 2 ? 'od 50 zł' : 'xx zł'}</strong></label>
-              ))}
-            </div>
-            <ul className="checks">
-              <li><Icon name="check" size={18} />Wersja elektroniczna PDF od razu na maila</li>
-              <li><Icon name="check" size={18} />Ważny 6 miesięcy w Wieluniu i Praszce</li>
-            </ul>
-            <Btn to="/kontakt?temat=Voucher" icon="gift">Zamów voucher</Btn>
-            <p className="note">Opcje, ceny i ważność – do potwierdzenia.</p>
+            <VoucherPicker />
+            <p className="note">Kwoty i ważność – do potwierdzenia przez Arizonę.</p>
           </div>
         </div>
       </main>

@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom'
-import { Header, Footer, ScrollToTop } from './components/ui'
+import { Header, Footer, ScrollToTop, MiniCart } from './components/ui'
+import { Cart, Checkout, OrderDone } from './pages/Checkout'
 import Home from './pages/Home'
 import { About, Services, Location, Trainings, Join, Business, Hair, Bar, Gallery, Shop, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
 
@@ -24,6 +25,9 @@ export default function App() {
         <Route path="/galeria" element={<Gallery />} />
         <Route path="/sklep" element={<Shop />} />
         <Route path="/vouchery" element={<Vouchers />} />
+        <Route path="/koszyk" element={<Cart />} />
+        <Route path="/zamowienie" element={<Checkout />} />
+        <Route path="/zamowienie/potwierdzenie" element={<OrderDone />} />
         <Route path="/strefa-wiedzy" element={<Blog />} />
         <Route path="/strefa-wiedzy/:slug" element={<Post />} />
         <Route path="/kontakt" element={<Contact />} />
@@ -32,6 +36,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <MiniCart />
     </>
   )
 }

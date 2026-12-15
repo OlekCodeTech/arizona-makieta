@@ -140,10 +140,31 @@ export const business = [
   { title: 'Mentoring 1:1 dla właściciela', price: '12 000 zł', unit: '/ mies.', img: img('DSC03591'), text: 'Stałe partnerstwo doradcze dla liderów, którzy skalują firmę.', wide: true },
 ]
 
+// Kosmetyki – asortyment i ceny PRZYKŁADOWE (sklep rusza w styczniu). W WP: produkty WooCommerce.
+// Przełącznik: kosmetyki w sklepie od stycznia (po Nowym Roku) – zmień na true.
+export const COSMETICS_LIVE = false
 export const products = [
-  { name: 'Reuzel Daily Shampoo', meta: '100 / 350 ml', price: 'xx zł' },
-  { name: 'Reuzel szampon oczyszczający', meta: '100 / 350 ml', price: 'xx zł' },
-  { name: 'Reuzel pianka tonizująca', meta: '200 ml', price: 'xx zł' },
+  { id: 'reuzel-daily-shampoo-350', brand: 'Reuzel', name: 'Reuzel Daily Shampoo', meta: '350 ml', price: 79, cat: 'Kosmetyki', ship: true },
+  { id: 'reuzel-clean-shampoo-350', brand: 'Reuzel', name: 'Reuzel szampon oczyszczający', meta: '350 ml', price: 79, cat: 'Kosmetyki', ship: true },
+  { id: 'reuzel-grooming-tonic-350', brand: 'Reuzel', name: 'Reuzel Grooming Tonic', meta: '350 ml', price: 89, cat: 'Kosmetyki', ship: true },
+  { id: 'reuzel-blue-pomade-113', brand: 'Reuzel', name: 'Reuzel Blue Pomade', meta: '113 g', price: 75, cat: 'Kosmetyki', ship: true },
+  { id: 'reuzel-matte-clay-95', brand: 'Reuzel', name: 'Reuzel Fiber / Matte Clay', meta: '95 g', price: 79, cat: 'Kosmetyki', ship: true },
+  { id: 'arizona-beard-oil-30', brand: 'Arizona', name: 'Olejek do brody Arizona', meta: '30 ml', price: 59, cat: 'Kosmetyki', ship: true },
+]
+
+export const SHIPPING = [
+  { id: 'odbior-wielun', label: 'Odbiór osobisty – Wieluń', price: 0 },
+  { id: 'odbior-praszka', label: 'Odbiór osobisty – Praszka', price: 0 },
+  { id: 'inpost-paczkomat', label: 'InPost Paczkomat 24/7', price: 14.99 },
+  { id: 'kurier', label: 'Kurier InPost', price: 17.99 },
+]
+export const FREE_SHIP = 200
+
+// Vouchery – kwoty do potwierdzenia przez Alana (strzyżenie/combo wg cennika Booksy)
+export const VOUCHERS = [
+  { id: 'strzyzenie', name: 'Strzyżenie męskie', price: 60 },
+  { id: 'combo', name: 'Combo włosy + broda', price: 110 },
+  { id: 'kwota', name: 'Dowolna kwota', price: null, min: 50 },
 ]
 
 export const social = [

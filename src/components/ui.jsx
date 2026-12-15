@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import Icon from '../Icon'
+import { useCart, pln } from '../cart'
 import { nav, locations, SITE, BOOKSY } from '../data'
 
 export function Logo({ small }) {
@@ -43,9 +44,9 @@ export function Breadcrumbs({ items }) {
   )
 }
 
-export function PageHero({ over, title, text, img, pos = '50% 40%', crumbs, children }) {
+export function PageHero({ over, title, text, img, pos = '50% 40%', crumbs, children, small }) {
   return (
-    <header className="phero">
+    <header className={'phero' + (small ? ' phero--sm' : '')}>
       <img className="phero__bg" src={img} alt="" style={{ objectPosition: pos }} fetchpriority="high" />
       <div className="phero__shade" />
       <div className="container phero__inner">
@@ -82,7 +83,7 @@ export function Header() {
         <div className="site-header__tools">
           <button className="iconbtn" aria-label="Szukaj"><Icon name="search" size={20} /></button>
           <Link to="/sklep" className="iconbtn" aria-label="Konto"><Icon name="user" size={20} /></Link>
-          <Link to="/sklep" className="iconbtn cart" aria-label="Koszyk (0)"><Icon name="cart" size={20} /><span>0</span></Link>
+          <CartButton />
           <Btn href={BOOKSY.wielun} variant="outline-gold" icon="calendar" className="btn btn--outline-gold hide-sm">Umów wizytę</Btn>
           <button className="iconbtn burger" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
             <Icon name={open ? 'close' : 'menu'} size={24} />
@@ -217,4 +218,60 @@ export function ScrollToTop() {
     window.scrollTo(0, 0)
   }, [pathname, hash])
   return null
+}
+
+export function CartButton() {
+  const { count, setOpen } = useCart()
+  return (
+    <button type="button" className="iconbtn cart" aria-label={`Koszyk (${count})`} onClick={() => setOpen(true)}>
+      <Icon name="cart" size={20} /><span key={count} className={count ? 'is-bump' : ''}>{count}</span>
+    </button>
+  )
+}
+
+export function MiniCart() {
+  const { items, total, open, setOpen, remove, toast } = useCart()
+  const { pathname } = useLocation()
+  useEffect(() => setOpen(false), [pathname])
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey); return () => window.removeEventListener('keydown', onKey)
+  }, [])
+  return (
+    <>
+      <div className={'drawer-bg' + (open ? ' is-open' : '')} onClick={() => setOpen(false)} />
+      <aside className={'drawer' + (open ? ' is-open' : '')} aria-label="Koszyk" aria-hidden={!open}>
+        <div className="drawer__head">
+          <p className="h3">Twój koszyk</p>
+          <button className="iconbtn" aria-label="Zamknij koszyk" onClick={() => setOpen(false)}><Icon name="close" size={22} /></button>
+        </div>
+        {toast && <p className="drawer__toast"><Icon name="check" size={16} /> Dodano: {toast}</p>}
+        {items.length === 0 ? (
+          <div className="drawer__empty">
+            <Icon name="cart" size={40} stroke={1.2} />
+            <p>Koszyk jest pusty.</p>
+            <Btn to="/sklep">Przejdź do sklepu</Btn>
+          </div>
+        ) : (
+          <>
+            <ul className="drawer__list">
+              {items.map((x) => (
+                <li key={x.id}>
+                  {x.img ? <img src={x.img} alt="" /> : <span className="ctable__ph drawer__ph">{x.brand || x.name.split(' ')[0]}</span>}
+                  <div><strong>{x.name}</strong><span className="muted">{x.qty} × {pln(x.price)}</span></div>
+                  <button className="drawer__rm" aria-label={`Usuń ${x.name}`} onClick={() => remove(x.id)}><Icon name="close" size={16} /></button>
+                </li>
+              ))}
+            </ul>
+            <div className="drawer__foot">
+              <p className="drawer__sum"><span>Razem</span><strong>{pln(total)}</strong></p>
+              <Btn to="/koszyk" variant="outline-gold" icon="cart">Zobacz koszyk</Btn>
+              <Btn to="/zamowienie">Przejdź do kasy</Btn>
+              <p className="drawer__p24">Bezpieczne płatności <b>Przelewy24</b> · BLIK · karta · przelew</p>
+            </div>
+          </>
+        )}
+      </aside>
+    </>
+  )
 }
