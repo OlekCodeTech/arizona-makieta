@@ -102,6 +102,7 @@ export const bookFor = (p, city) => (locations.find((l) => l.city === (city && p
 export function Team({ title = 'Poznaj ekspertów.', city, all }) {
   const base = all ? [...team, ...barberki] : team
   const people = city ? base.filter((p) => p.where.includes(city)) : base
+  const more = team.length + barberki.length - people.length
   const ref = useRef(null)
   const go = (d) => {
     const el = ref.current; if (!el) return
@@ -147,6 +148,12 @@ export function Team({ title = 'Poznaj ekspertów.', city, all }) {
               </figcaption>
             </figure>
           ))}
+          <Link to="/zespol" className="person person--more" aria-label="Zobacz cały zespół Arizony">
+            {more > 0 && <b>+{more}</b>}
+            <strong>Zobacz cały zespół</strong>
+            <span>{more > 0 ? 'Barberzy i barberki z Wielunia i Praszki' : 'Wszyscy barberzy Arizony na jednej stronie'}</span>
+            <i className="person--more__go">Więcej <Icon name="arrow" size={16} /></i>
+          </Link>
         </div>
       </div>
     </section>
