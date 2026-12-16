@@ -27,7 +27,6 @@ export function HomeHero() {
       <div className="hero__dots" role="tablist" aria-label="Slajdy">
         {heroSlides.map((_, k) => <button key={k} aria-label={`Slajd ${k + 1}`} className={k === i ? 'is-on' : ''} onClick={() => setI(k)} />)}
       </div>
-      <div className="neon66" aria-hidden="true"><span>Route</span><b>66</b></div>
     </header>
   )
 }
