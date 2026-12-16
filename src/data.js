@@ -49,7 +49,8 @@ export const services = [
     { name: 'Broda', time: '30 min', price: '50–60 zł', text: 'Modelowanie konturu, trymer, brzytwa i pielęgnacja zarostu.' },
   ]},
   { group: 'Pakiety', items: [
-    { name: 'Combo Premium', time: '1 h 30 min', price: 'xx zł', featured: true, text: 'Włosy + broda w wersji premium: konsultacja, mycie i masaż skóry głowy, gorący ręcznik, brzytwa i stylizacja. Do tego drink w Arizona Bar.' },
+    { name: 'Arizona Combo Premium', time: '90 min', price: '180 zł', featured: true, lead: 'Więcej niż strzyżenie. Kompleksowy rytuał męskiej pielęgnacji.',
+      text: 'Precyzyjne strzyżenie włosów, stylizacja brody i profesjonalna pielęgnacja twarzy: oczyszczanie skóry, delikatny peeling, wapozon, gorący ręcznik i maska pielęgnacyjna – dla uczucia świeżości, nawilżenia i odprężenia. 90 minut poświęconych Twojemu wyglądowi, regeneracji i komfortowi. Do wizyty możesz dodatkowo zamówić drinka z naszego baru.' },
     { name: 'Combo (włosy + broda)', time: '1 h', price: '100–110 zł', text: 'Pełne odświeżenie w jednej wizycie.' },
     { name: 'Combo + farba (włosy / broda)', time: '1 h 15 min', price: '130–140 zł', text: 'Włosy, broda i cover siwizny.' },
     { name: 'Combo + usuwanie owłosienia z uszu i nosa', time: '1 h 30 min', price: '125 zł', text: 'Komplet z wykończeniem detali.' },
@@ -120,40 +121,8 @@ export const barberki = [
   ['Jola', 'Joli', 'jola'], ['Justyna', 'Justyny', 'justyna'], ['Klaudia Ś', 'Klaudii Ś.', 'klaudia-s'], ['Milena', 'Mileny', 'milena'], ['Oliwia', 'Oliwii', 'oliwia'],
 ].map(([name, gen, f]) => ({ name, gen, role: 'Barberka', img: T(f), where: ['Wieluń'] }))
 
-// Klinika Urody Beauty Vision i reszta ekipy – role wg usług przypisanych na Booksy Wieluń.
-// Awatary z Booksy (200 px) do podmiany na zdjęcia z sesji; bez zdjęcia = inicjały.
-const B = (f) => `${BASE}img/team/b-${f}.jpg`
-export const crewGroups = [
-  { id: 'klinika', title: 'Lekarz i kosmetologia', text: 'Klinika Urody Beauty Vision – zabiegi na twarz i ciało, trychologia, lasery.', people: [
-    { name: 'Dr Klaudia Kowalczyk', role: 'Lekarz', img: B('dr-klaudia') },
-    { name: 'Paulina', role: 'Kosmetolog · trychologia', img: B('paulina') },
-    { name: 'Magdalena', role: 'Zabiegi laserowe' },
-  ] },
-  { id: 'brwi', title: 'Brwi, rzęsy, makijaż', text: 'Stylizacja brwi i rzęs, makijaż, depilacja woskiem, opalanie natryskowe.', people: [
-    { name: 'Małgorzata', role: 'Właścicielka · szkoleniowiec', img: B('malgorzata') },
-    { name: 'Klaudia', role: 'Brwi · rzęsy · makijaż', img: B('klaudia') },
-    { name: 'Martyna', role: 'Brwi · rzęsy · makijaż', img: B('martyna') },
-    { name: 'Monika', role: 'Makijaż · brwi', img: B('monika') },
-    { name: 'Paulina M', role: 'Rzęsy · brwi' },
-  ] },
-  { id: 'paznokcie', title: 'Stylizacja paznokci', text: 'Manicure, pedicure i stylizacja paznokci – także manicure męski.', people: [
-    { name: 'Izabela', role: 'Stylistka paznokci', img: B('izabela') },
-    { name: 'Natalia', role: 'Stylistka paznokci', img: B('natalia') },
-    { name: 'Daria', role: 'Stylistka paznokci', img: B('daria') },
-    { name: 'Daria K', role: 'Stylistka paznokci', img: B('daria-k') },
-    { name: 'Dominika R', role: 'Stylistka paznokci', img: B('dominika-r') },
-    { name: 'Marta', role: 'Stylistka paznokci', img: B('marta') },
-    { name: 'Ania', role: 'Stylistka paznokci', img: B('ania') },
-  ] },
-  { id: 'fizjo', title: 'Fizjoterapia i masaż', text: 'Fizjoterapia, osteopatia, masaże i rytuały SPA.', people: [
-    { name: 'Dariusz', role: 'Fizjoterapeuta', img: B('dariusz') },
-    { name: 'Klaudia K', role: 'Fizjoterapeutka · masaż', img: B('klaudia-k') },
-    { name: 'Dominika N', role: 'Masaż · rytuały SPA', img: B('dominika-n') },
-  ] },
-  { id: 'ekipa', title: 'Ekipa Arizony', text: 'Recepcja, bar i obsługa.', people: [
-    { name: 'Klaudia M', role: 'Rola do potwierdzenia', img: T('klaudia-m') },
-  ] },
-]
+// Partner – Klinika Urody Beauty Vision (ten sam budynek). Na stronie tylko odnośnik, bez zespołu (decyzja Alana 16.12).
+export const BEAUTY_VISION = { name: 'Klinika Urody Beauty Vision', instagram: 'https://www.instagram.com/klinikabeautyvision/', facebook: 'https://www.facebook.com/BeautyVisionWielun/' }
 
 // Z PDF „Szkolenia barberskie” od Alana
 export const trainings = [
@@ -240,6 +209,31 @@ export const locations = [
 
 // Arizona Bar – kalendarz wydarzeń (w WP: CPT „wydarzenie” / The Events Calendar).
 // UWAGA: przykładowe wpisy do makiety – prawdziwy kalendarz 2027 od Alana.
+// Menu baru – w WP: osobna strona /arizona-bar/menu/ edytowana w panelu (ACF repeater) + kod QR do druku.
+// MENU PRZYKŁADOWE – podmienimy na menu Arizony (zdjęcie od Alana).
+export const barMenu = [
+  { cat: 'Drinki autorskie', items: [
+    { name: 'Cactus Jack', desc: 'Tequila, limonka, agawa, nuta jalapeño', price: 'xx zł' },
+    { name: 'Arizona Sunset', desc: 'Rum, marakuja, pomarańcza, grenadyna', price: 'xx zł' },
+    { name: 'Route 66 Old Fashioned', desc: 'Bourbon, syrop klonowy, angostura', price: 'xx zł' },
+  ] },
+  { cat: 'Piwo i whisky', items: [
+    { name: 'Piwo z beczki', desc: '0,5 l', price: 'xx zł' },
+    { name: 'Piwo rzemieślnicze', desc: 'Zapytaj o aktualną ofertę', price: 'xx zł' },
+    { name: 'Whisky', desc: 'Wybór single malt i bourbonów – 40 ml', price: 'od xx zł' },
+  ] },
+  { cat: 'Smash burgery', items: [
+    { name: 'Classic Smash', desc: '2× wołowina 100%, cheddar, cebula, pikle, sos Arizona', price: 'xx zł' },
+    { name: 'Bacon Smash', desc: '2× wołowina 100%, bekon, cheddar, BBQ', price: 'xx zł' },
+    { name: 'Frytki', desc: 'Z sosem do wyboru', price: 'xx zł' },
+  ] },
+  { cat: 'Bez alkoholu', items: [
+    { name: 'Lemoniada domowa', desc: 'Cytryna · marakuja · arbuz', price: 'xx zł' },
+    { name: 'Kawa', desc: 'Espresso · americano · cappuccino', price: 'od xx zł' },
+    { name: 'Napoje', desc: 'Cola, woda, soki', price: 'xx zł' },
+  ] },
+]
+
 export const BAR = {
   hours: 'Pt–Sob 18:00–23:00',
   address: 'ul. św. Barbary 46B, Wieluń (wejście od ul. Broniewskiego)',

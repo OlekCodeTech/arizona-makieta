@@ -3,6 +3,7 @@ import { Header, Footer, ScrollToTop, MiniCart } from './components/ui'
 import { Cart, Checkout, OrderDone } from './pages/Checkout'
 import { Shop, Product } from './pages/Shop'
 import { TeamPage } from './pages/TeamPage'
+import { BarMenu } from './pages/BarMenu'
 import Home from './pages/Home'
 import { About, Services, Location, Trainings, Join, Business, Hair, Bar, Gallery, Vouchers, Blog, Post, Contact, Legal, NotFound } from './pages/Pages'
 
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/beauty-business" element={<Business />} />
         <Route path="/odzyskaj-wlosy" element={<Hair />} />
         <Route path="/arizona-bar" element={<Bar />} />
+        <Route path="/arizona-bar/menu" element={<BarMenu />} />
         <Route path="/galeria" element={<Gallery />} />
         <Route path="/sklep" element={<Shop />} />
         <Route path="/sklep/:slug" element={<Product />} />

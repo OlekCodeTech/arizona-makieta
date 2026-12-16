@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useParams, Navigate, useSearchParams } from 'react-router-dom'
 import Seo, { breadcrumbSchema, barberSchema, faqSchema, courseSchema, orgSchema } from '../components/Seo'
 import { PageHero, SectionHead, Btn, Faq, CtaBand, LocationCards, Overline } from '../components/ui'
-import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings, AcademyBand, TrichoBand, Crew } from '../components/blocks'
+import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, VoucherCard, PostCard, ShopBanner, BookingBand, BooksyRating, TrainingProducts, shopTrainings, AcademyBand, TrichoBand, BeautyVisionBand } from '../components/blocks'
 import Icon from '../Icon'
+import { MenuList, MenuQR } from './BarMenu'
 import { useCart, pln } from '../cart'
 import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events, VOUCHERS, COSMETICS_LIVE } from '../data'
 
@@ -109,7 +110,7 @@ export function Services() {
           {(() => { const f = services.flatMap((g) => g.items).find((s) => s.featured); return f && (
             <div className="container"><div className="featsvc">
               <span className="featsvc__badge">Wyróżniona usługa</span>
-              <div><h2 className="h2">{f.name}</h2><p className="lead">{f.text}</p></div>
+              <div><h2 className="h2">{f.name}</h2>{f.lead && <p className="featsvc__lead">{f.lead}</p>}<p className="lead">{f.text}</p></div>
               <div className="featsvc__side"><strong>{f.price}</strong><span><Icon name="clock" size={16} /> {f.time}</span><Btn href={BOOKSY.wielun} icon="calendar">Zarezerwuj</Btn></div>
             </div></div>) })()}
           <div className="container pricelist">
@@ -316,7 +317,7 @@ export function Business() {
         description="Audyt barbershopu, szkolenia dla zespołu, konsultacje online i mentoring 1:1 dla właścicieli salonów beauty. Rentowność, zespół, cennik, marketing."
         schema={[breadcrumbSchema(c), faqSchema(bizFaq)]} />
       <PageHero over="Beauty Business" title="Rozwijaj salon, nie tylko fryzury." crumbs={c} img={img('DSC03582')} pos="50% 45%"
-        text="Wiedza z prowadzenia dwóch barbershopów, akademii i marki Arizona – przełożona na Twój biznes.">
+        text="Wieloletnie doświadczenie w budowaniu i zarządzaniu jednym z największych biznesów w branży beauty w Polsce – praktyczna wiedza, którą możesz wykorzystać w rozwoju własnej marki.">
         <Btn to="/kontakt?temat=Beauty Business / mentoring">Umów konsultację</Btn>
       </PageHero>
       <main id="main">
@@ -384,9 +385,9 @@ export function Hair() {
                 <div className="feat__item" key={s.name}><Icon name="shield" size={38} stroke={1.2} /><h2 className="h3">{s.name}</h2><p>{s.text}</p><strong className="gold">{s.price}</strong></div>
               ))}
             </div>
-            <p className="note">Zabiegi trychologiczne wykonuje Klinika Urody Beauty Vision (ten sam budynek, ul. św. Barbary 46) – rezerwacja przez Booksy Wieluń.</p>
           </div>
         </section>
+        <BeautyVisionBand />
         <Faq items={faq} />
       </main>
     </>
@@ -411,7 +412,8 @@ export function Bar() {
           openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'], opens: '18:00', closes: '23:00' }] }]} />
       <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
         text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
-        <Btn href="#kalendarz" icon="calendar">Kalendarz wydarzeń</Btn>
+        <Btn to="/arizona-bar/menu" icon="glass">Zobacz menu</Btn>
+        <Btn href="#kalendarz" variant="outline" icon="calendar">Kalendarz wydarzeń</Btn>
         <Btn to="/kontakt?temat=Arizona Bar / wydarzenie" variant="outline">Zarezerwuj bar</Btn>
       </PageHero>
       <main id="main">
@@ -429,6 +431,17 @@ export function Bar() {
               </ul>
             </div>
             <div className="split__img"><img src={img('DSC09688')} alt="Smash burger i drink w Arizona Bar Wieluń" loading="lazy" /></div>
+          </div>
+        </section>
+        <section className="section menu-band" id="menu" aria-labelledby="menu-h">
+          <div className="container menu-page">
+            <div>
+              <SectionHead over="Menu" title="Sprawdź, zanim wpadniesz." />
+              <h2 id="menu-h" className="sr-only">Menu Arizona Bar</h2>
+              <MenuList limit />
+              <div className="btn-row"><Btn to="/arizona-bar/menu">Całe menu</Btn></div>
+            </div>
+            <aside className="menu-page__side"><MenuQR /></aside>
           </div>
         </section>
         <section className="section section--alt" id="kalendarz" aria-labelledby="cal-h">

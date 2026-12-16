@@ -28,7 +28,7 @@ function Qty({ x }) {
   )
 }
 
-const needsShipping = (items) => items.some((x) => x.cat === 'Kosmetyki')
+const needsShipping = (items) => items.some((x) => x.ship || x.cat === 'Kosmetyki')
 
 function Summary({ ship, children }) {
   const { items, total } = useCart()

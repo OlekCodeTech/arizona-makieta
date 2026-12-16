@@ -26,7 +26,7 @@ export function CartProvider({ children }) {
     setItems((list) => {
       const i = list.findIndex((x) => x.id === p.id)
       if (i >= 0) return list.map((x, k) => (k === i ? { ...x, qty: x.qty + qty } : x))
-      return [...list, { id: p.id, name: p.name, brand: p.brand, price: p.price, img: p.img, meta: p.meta, cat: p.cat, url: p.url, qty }]
+      return [...list, { id: p.id, name: p.name, brand: p.brand, price: p.price, img: p.img, meta: p.meta, cat: p.cat, url: p.url, ship: p.ship, qty }]
     })
     setToast(p.name)
     setOpen(true)

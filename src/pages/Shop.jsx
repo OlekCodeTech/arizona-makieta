@@ -11,7 +11,7 @@ import { img, SITE } from '../data'
 const productSchema = (p) => ({
   '@type': 'Product', name: p.name, description: p.text, sku: p.slug, category: p.catLabel,
   ...(p.img && { image: SITE.url + p.img }),
-  brand: { '@type': 'Brand', name: p.brand || (p.cat === 'szkolenia' ? 'Arizona Academy' : SITE.name) },
+  brand: { '@type': 'Brand', name: p.book ? SITE.name : p.brand || (p.cat === 'szkolenia' ? 'Arizona Academy' : SITE.name) },
   offers: { '@type': 'Offer', priceCurrency: 'PLN', price: String(p.price), url: SITE.url + productUrl(p),
     availability: p.soon ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
 })
@@ -19,9 +19,12 @@ const productSchema = (p) => ({
 function ProductImg({ p, big }) {
   return (
     <div className={'pcard__img' + (big ? ' pcard__img--big' : '') + (p.img ? '' : ' pcard__img--ph')}>
-      {p.img ? <img src={p.img} alt={p.name} loading={big ? 'eager' : 'lazy'} /> : <><span>{p.brand}</span><small>{p.meta}</small></>}
+      {p.img ? <img src={p.img} alt={p.name} loading={big ? 'eager' : 'lazy'} />
+        : p.book ? <div className="book"><small>Współautor: Alan</small><strong>{p.name}</strong><em>zdjęcie okładki wkrótce</em></div>
+        : <><span>{p.brand}</span><small>{p.meta}</small></>}
       {p.soon ? <span className="pcard__badge pcard__badge--soon">Coming soon</span>
         : p.old ? <span className="pcard__badge">Promocja</span>
+        : p.book ? <span className="pcard__badge">Nowość</span>
         : p.featured ? <span className="pcard__badge">Bestseller</span> : null}
     </div>
   )
@@ -73,10 +76,10 @@ export function Shop() {
   return (
     <>
       <Seo title={active ? `${active.label} – sklep Arizona Barber Shop` : 'Sklep barberski – szkolenia, vouchery, kosmetyki | Arizona'}
-        description="Szkolenia barberskie, doradztwo Beauty Business, vouchery podarunkowe i kosmetyki do włosów i brody. Sklep Arizona Barber Shop – płatności Przelewy24."
+        description="Szkolenia barberskie, doradztwo Beauty Business, vouchery podarunkowe, książki i kosmetyki do włosów i brody. Sklep Arizona Barber Shop – płatności Przelewy24."
         schema={[breadcrumbSchema(c), { '@type': 'ItemList', itemListElement: list.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE.url + productUrl(p), name: p.name })) }]} />
       <PageHero over="Sklep Arizona" title={active ? active.label + '.' : 'Sklep.'} crumbs={c} img={img('DSC03721')} pos="50% 50%" small
-        text="Szkolenia, doradztwo dla salonów, vouchery na prezent, a od stycznia także kosmetyki." />
+        text="Szkolenia, doradztwo dla salonów, vouchery na prezent, książka Alana, a od stycznia także kosmetyki." />
       <main id="main" className="section">
         <div className="container shop">
           <aside className="shop__side">

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../Icon'
 import { useCart, pln, toNum } from '../cart'
 import { Btn, Overline, SectionHead, Socials } from './ui'
-import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, crewGroups, barberki, services } from '../data'
+import { STATS, heroSlides, tiles, experience, values, team, trainings, business, products, social, posts, img, BOOKSY, locations, SITE, BEAUTY_VISION, barberki, services } from '../data'
 
 export function HomeHero() {
   const [i, setI] = useState(0)
@@ -418,30 +418,18 @@ export function TrichoBand() {
   )
 }
 
-const initials = (n) => n.replace(/^Dr\.? /, '').split(' ').map((x) => x[0]).join('').slice(0, 2)
-export function Crew() {
+// Partner – tylko odnośnik (bez zespołu kliniki): Arizona to strefa męska.
+export function BeautyVisionBand() {
   return (
-    <section className="section crew" aria-labelledby="crew-h">
-      <div className="container">
-        <SectionHead over="Klinika Urody Beauty Vision" title="Cała ekipa pod jednym dachem." text="Lekarz, kosmetolożki, stylistki brwi, rzęs i paznokci, fizjoterapeuci – wszystkich umówisz przez Booksy." />
-        {crewGroups.map((g) => (
-          <div className="crew__group" key={g.id}>
-            <div className="crew__ghead">
-              <h3 id={g.id === 'klinika' ? 'crew-h' : undefined} className="h3">{g.title}</h3>
-              <p className="muted">{g.text}</p>
-            </div>
-            <div className="crew__grid">
-              {g.people.map((p) => (
-                <figure className={'person person--sm' + (p.img?.includes('/b-') ? ' person--avatar' : '')} key={p.name}>
-                  {p.img ? <img src={p.img} alt={`${p.name} – ${p.role.toLowerCase()}, Arizona Barber Shop + Klinika Urody Beauty Vision Wieluń`} loading="lazy" />
-                    : <div className="person__ph" aria-hidden="true">{initials(p.name)}</div>}
-                  <figcaption><strong>{p.name}</strong><span>{p.role}</span></figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        ))}
-        <div className="btn-row"><Btn href={BOOKSY.wielun} icon="calendar">Umów się na Booksy</Btn></div>
+    <section className="bv" aria-label="Partner: Klinika Urody Beauty Vision">
+      <div className="container bv__in">
+        <span className="bv__ico"><Icon name="shield" size={30} stroke={1.3} /></span>
+        <div>
+          <p className="overline">Nasz partner</p>
+          <p className="bv__title">Współpracujemy z Kliniką Urody Beauty Vision.</p>
+          <p className="muted">Pod jednym dachem z Arizoną. To oni wspierają nas w trychologii i zabiegach na skórę głowy dla mężczyzn.</p>
+        </div>
+        <a className="btn btn--outline-gold" href={BEAUTY_VISION.instagram} target="_blank" rel="noopener">Zobacz na Instagramie<Icon name="instagram" size={18} /></a>
       </div>
     </section>
   )

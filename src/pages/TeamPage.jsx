@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Seo, { breadcrumbSchema } from '../components/Seo'
 import { PageHero, Btn, SectionHead } from '../components/ui'
-import { Crew, BookingBand, bookFor } from '../components/blocks'
+import { BeautyVisionBand, BookingBand, bookFor } from '../components/blocks'
 import Icon from '../Icon'
 import { team, barberki, img, SITE } from '../data'
 
@@ -18,11 +18,11 @@ export function TeamPage() {
   return (
     <>
       <Seo title="Zespół – barberzy Arizona Barber Shop Wieluń i Praszka"
-        description="Poznaj 15 barberów i barberek Arizony oraz zespół Kliniki Urody Beauty Vision. Umów się online przez Booksy do wybranej osoby w Wieluniu lub Praszce."
+        description="Poznaj 15 barberów i barberek Arizony – Alan, Łukasz, Dawid, Franek, Kosta i ekipa. Umów się online przez Booksy do wybranego barbera w Wieluniu lub Praszce."
         schema={[breadcrumbSchema(c), { '@type': 'ItemList', name: 'Barberzy Arizona Barber Shop', itemListElement: ALL.map((p, i) => ({
           '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', name: p.name, jobTitle: p.role, image: SITE.url + p.img, worksFor: { '@type': 'BarberShop', name: SITE.name } } })) }]} />
       <PageHero over="Zespół Arizony" title="Poznaj ekspertów." crumbs={c} img={img('DSC07282')}
-        text="Barberzy z pasją i ekipa, która tworzy klimat Arizony. Wybierz swojego barbera i umów się online." />
+        text="Barberzy i barberki z pasją, którzy tworzą klimat Arizony. Wybierz swojego barbera i umów się online." />
       <main id="main">
         <section className="section">
           <div className="container">
@@ -51,7 +51,7 @@ export function TeamPage() {
             </div>
           </div>
         </section>
-        <Crew />
+        <BeautyVisionBand />
         <section className="section tp__join">
           <div className="container split">
             <div className="split__img"><img src={img('DSC03776')} alt="Barber Arizony przy pracy" loading="lazy" /></div>
