@@ -107,7 +107,7 @@ export const values = [
 export const team = [
   { name: 'Alan', gen: 'Alana', role: 'Założyciel · Barber', img: `${BASE}img/team/alan.jpg`, where: ['Wieluń', 'Praszka'] },
   { name: 'Łukasz', gen: 'Łukasza', role: 'Barber', img: `${BASE}img/team/lukasz.jpg`, where: ['Wieluń'] },
-  { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: `${BASE}img/team/dawid.jpg`, where: ['Wieluń', 'Praszka'] },
+  { name: 'Dawid', gen: 'Dawida', role: 'Barber', img: `${BASE}img/team/dawid.jpg`, where: ['Wieluń'] },
   { name: 'Dawid K', gen: 'Dawida K.', role: 'Barber', img: `${BASE}img/team/dawid-k.jpg`, where: ['Wieluń', 'Praszka'] },
   { name: 'Franek', gen: 'Franka', role: 'Barber', img: `${BASE}img/team/franek.jpg`, where: ['Wieluń'] },
   { name: 'Kosta', gen: 'Kosty', role: 'Barber', img: `${BASE}img/team/kosta.jpg`, where: ['Praszka'], ig: 'https://www.instagram.com/ellinascutzz/' },
