@@ -16,11 +16,27 @@ const productSchema = (p) => ({
     availability: p.soon ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' },
 })
 
+// Okładka-zastępstwo (SVG skaluje się w całości) – do podmiany na zdjęcie okładki od Zuzy
+function BookCover({ title }) {
+  const words = title.toUpperCase().split(' ')
+  return (
+    <svg className="book" viewBox="0 0 200 300" role="img" aria-label={`Okładka: ${title}`}>
+      <defs><linearGradient id="bk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#2b2117" /><stop offset="1" stopColor="#0f0c09" /></linearGradient></defs>
+      <rect width="200" height="300" fill="url(#bk)" />
+      <rect width="12" height="300" fill="#c9a06a" opacity=".35" />
+      <rect x=".5" y=".5" width="199" height="299" fill="none" stroke="#9a7444" />
+      <text x="30" y="46" fill="#b4a998" fontSize="9" letterSpacing="2" fontFamily="Inter, sans-serif">WSPÓŁAUTOR: ALAN</text>
+      {words.map((w, i) => <text key={i} x="28" y={120 + i * 40} fill="#e0bd8a" fontSize="40" fontFamily="'Bebas Neue', Impact, sans-serif">{w}</text>)}
+      <text x="30" y="276" fill="#b4a998" opacity=".75" fontSize="8" fontFamily="Inter, sans-serif">zdjęcie okładki wkrótce</text>
+    </svg>
+  )
+}
+
 function ProductImg({ p, big }) {
   return (
-    <div className={'pcard__img' + (big ? ' pcard__img--big' : '') + (p.img ? '' : ' pcard__img--ph')}>
+    <div className={'pcard__img' + (big ? ' pcard__img--big' : '') + (p.img ? '' : ' pcard__img--ph') + (p.book && !p.img ? ' pcard__img--book' : '')}>
       {p.img ? <img src={p.img} alt={p.name} loading={big ? 'eager' : 'lazy'} />
-        : p.book ? <div className="book"><small>Współautor: Alan</small><strong>{p.name}</strong><em>zdjęcie okładki wkrótce</em></div>
+        : p.book ? <BookCover title={p.name} />
         : <><span>{p.brand}</span><small>{p.meta}</small></>}
       {p.soon ? <span className="pcard__badge pcard__badge--soon">Coming soon</span>
         : p.old ? <span className="pcard__badge">Promocja</span>
