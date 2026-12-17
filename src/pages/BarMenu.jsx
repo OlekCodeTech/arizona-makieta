@@ -80,7 +80,7 @@ export function BarMenu() {
               <li><Icon name="pin" size={18} />{BAR.address}</li>
             </ul>
             <div className="btn-row">
-              <Btn to="/arizona-bar" variant="outline">O barze</Btn>
+              <Btn to="/arizona-bar#kalendarz" variant="outline">Kalendarz imprez</Btn>
             </div>
             <button type="button" className="back" onClick={() => window.print()}><Icon name="arrow" size={14} /> Drukuj menu</button>
           </aside>

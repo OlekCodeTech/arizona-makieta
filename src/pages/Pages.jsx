@@ -6,7 +6,7 @@ import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, 
 import Icon from '../Icon'
 import { MenuList, MenuQR } from './BarMenu'
 import { useCart, pln } from '../cart'
-import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, VOUCHERS, COSMETICS_LIVE } from '../data'
+import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events, VOUCHERS, COSMETICS_LIVE } from '../data'
 
 const crumbs = (name, href) => [{ name, href }]
 
@@ -402,15 +402,17 @@ export function Bar() {
     { q: 'Kiedy jest otwarty Arizona Bar?', a: `${BAR.hours}. W tygodniu kawa i napoje dla klientów barbershopu.` },
     { q: 'Gdzie jest wejście do baru?', a: BAR.address + '.' },
   ]
+  const years = [...new Set(events.map((e) => e.date.slice(0, 4)))]
   return (
     <>
       <Seo title="Arizona Bar Wieluń – drinki, smash burger i wydarzenia"
-        description="Arizona Bar w Wieluniu: autorskie drinki, smash burgery, turnieje FIFA, beer pong, DJ-e i wieczory whisky. Pt–Sob 18–23."
+        description="Arizona Bar w Wieluniu: autorskie drinki, smash burgery, turnieje FIFA, beer pong, DJ-e i wieczory whisky. Kalendarz imprez 2027. Pt–Sob 18–23."
         schema={[breadcrumbSchema(c), faqSchema(faq), { '@type': 'BarOrPub', name: 'Arizona Bar', servesCuisine: 'Burgery', address: { '@type': 'PostalAddress', streetAddress: 'ul. św. Barbary 46B', addressLocality: 'Wieluń', postalCode: '98-300', addressCountry: 'PL' },
           openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'], opens: '18:00', closes: '23:00' }] }]} />
       <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
         text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
         <Btn to="/arizona-bar/menu" icon="glass">Zobacz menu</Btn>
+        <Btn href="#kalendarz" variant="outline" icon="calendar">Kalendarz imprez</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
@@ -438,6 +440,24 @@ export function Bar() {
               <div className="btn-row"><Btn to="/arizona-bar/menu">Całe menu</Btn></div>
             </div>
             <aside className="menu-page__side"><MenuQR /></aside>
+          </div>
+        </section>
+        <section className="section section--alt" id="kalendarz" aria-labelledby="cal-h">
+          <div className="container">
+            <SectionHead over="Kalendarz imprez" title={`Wydarzenia ${years.join(' / ')}.`} text="Turnieje, imprezy, degustacje i akcje Arizona Local. Kalendarz uzupełniamy na bieżąco – wpadaj albo obserwuj nas na Instagramie." />
+            <h2 id="cal-h" className="sr-only">Kalendarz imprez Arizona Bar</h2>
+            <ol className="events">
+              {events.map((e) => {
+                const d = new Date(e.date)
+                return (
+                  <li className="event" key={e.date + e.title}>
+                    <time dateTime={e.date} className="event__date"><b>{d.getDate()}</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></time>
+                    <div className="event__body"><span className="event__cat">{e.cat}</span><h3>{e.title}</h3><p className="muted">{e.text}</p></div>
+                  </li>
+                )
+              })}
+            </ol>
+            <p className="note">Makieta – przykładowe wydarzenia. W WordPress kalendarz z panelu: Alan dodaje i zmienia imprezy sam.</p>
           </div>
         </section>
         <Faq items={faq} title="Arizona Bar – FAQ" />
