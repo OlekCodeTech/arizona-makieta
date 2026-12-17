@@ -91,7 +91,6 @@ export function History({ more = true }) {
         <ul className="history__values">
           {values.map((v) => <li key={v.text}><Icon name={v.icon} size={22} />{v.text}</li>)}
         </ul>
-        <div className="history__stamp" aria-hidden="true"><span>Route</span><b>66</b></div>
       </div>
     </section>
   )
