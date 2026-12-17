@@ -863,3 +863,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .person--more span { font-size: 13px; color: var(--muted); letter-spacing: 0; text-transform: none; }
 .person--more__go { margin-top: 10px; font-style: normal; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: var(--gold); color: #15110e; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
 .person--more:hover .person--more__go { background: var(--gold-2); }
+
+/* kalendarz imprez 2027 */
+.ev-filter { margin-top: 26px; }
+.ev-filter .chip span { opacity: .6; margin-left: 4px; }
+.event { border-left: 3px solid var(--gold); }
+.event--as { border-left-color: #6f8794; }
+.event--ex { border-left-color: #a8473a; }
+.event--se .event__cat { color: var(--gold); }
+.event--as .event__cat { color: #9fb4bf; }
+.event--ex .event__cat { color: #d17a6c; }
+.event__tba { font-size: 40px !important; }
+.event__hours { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+@media (max-width: 680px) { .event__hours { grid-column: 2; } }

@@ -207,8 +207,6 @@ export const locations = [
   },
 ]
 
-// Arizona Bar – kalendarz wydarzeń (w WP: CPT „wydarzenie” / The Events Calendar).
-// UWAGA: przykładowe wpisy do makiety – prawdziwy kalendarz 2027 od Alana.
 // Menu baru – w WP: osobna strona /arizona-bar/menu/ edytowana w panelu (ACF repeater) + kod QR do druku.
 // MENU PRZYKŁADOWE – podmienimy na menu Arizony (zdjęcie od Alana).
 export const barMenu = [
@@ -239,11 +237,31 @@ export const BAR = {
   address: 'ul. św. Barbary 46B, Wieluń (wejście od ul. Broniewskiego)',
   drinks: ['Cactus Jack', 'Arizona Sunset', 'Piwo z beczki', 'Kawa i lemoniady'],
 }
+// Kalendarz imprez 2027 – z briefu Alana „Arizona Events 2027” (sezon 24.04–27.11.2027).
+// type: SE = Special Event (duża impreza), AS = Arizona Saturday, EX = Extra Opening (piątki / Dni Wielunia).
+// publish: false – piątki EX czekają na decyzję właścicieli (w WP: szkic wpisu, włączany jednym kliknięciem).
+// tba: termin do ogłoszenia (Dni Wielunia) – pokazujemy jako „termin wkrótce”.
+export const EVENT_TYPES = {
+  SE: { label: 'Duża impreza', hours: 'Godziny wkrótce' },
+  AS: { label: 'Arizona Saturday', hours: 'Sobota 18:00–01:00' },
+  EX: { label: 'Extra opening', hours: 'Piątek 17:00–00:00' },
+}
+export const EVENTS_SEASON = '24 kwietnia – 27 listopada 2027'
 export const events = [
-  { date: '2027-01-16', title: 'Noc Route 66 – DJ set', cat: 'Impreza', text: 'Start sezonu 2027: DJ, drinki autorskie i smash burgery do późna.' },
-  { date: '2027-02-13', title: 'Turniej FIFA', cat: 'Turniej', text: 'Zapisy drużyn 2v2 w barze. Nagrody dla najlepszych.' },
-  { date: '2027-03-06', title: 'Wieczór whisky', cat: 'Degustacja', text: 'Degustacja kilku whisky z opowieścią o każdej butelce.' },
-  { date: '2027-04-24', title: 'Urodziny nowej Arizony', cat: 'Impreza', text: 'Rok w nowym lokalu – świętujemy z klientami i ekipą.' },
-  { date: '2027-05-22', title: 'Beer pong cup', cat: 'Turniej', text: 'Turniej beer ponga z nagrodami od Arizony.' },
-  { date: '2027-06-12', title: 'Arizona Local – charytatywnie', cat: 'Społeczność', text: 'Strzyżenia i bar na rzecz lokalnej zbiórki.' },
+  { date: '2027-04-24', type: 'SE', title: 'Birthday Party', text: 'Pierwsze urodziny nowej Arizony. DJ, tort, specjalne menu, konkursy i lokalni partnerzy.' },
+  { date: '2027-05-15', type: 'AS', title: 'Whisky & Blues Night', text: 'Tennessee, blues i amerykański rock. Drewno, bursztyn i winyle.' },
+  { date: '2027-05-28', type: 'EX', title: 'Route 66 After Work', text: 'Piątek po Bożym Ciele – amerykański rock i luźne spotkania po pracy.', publish: false },
+  { date: '2027-06-12', type: 'AS', title: 'All American Game Night', text: 'Wieczór w stylu amerykańskiego sports baru: dart, FIFA, planszówki i miniwyzwania – dla chętnych.' },
+  { date: '2027-06', type: 'EX', title: 'Arizona City Weekend', text: 'Dni Wielunia: dodatkowa sobota i niedziela – bar, burgery, muzyka przed koncertami i po nich.', tba: true },
+  { date: '2027-07-03', type: 'SE', title: 'American Dream – Route 66', text: 'Amerykański Dzień Niepodległości w klimacie Route 66: DJ, rock, burgery i klasyczna motoryzacja.' },
+  { date: '2027-07-24', type: 'AS', title: 'Mexican Fiesta', text: 'Klimat południowego zachodu USA: latino, kolorowe dekoracje, nachosy i Tex-Mex.' },
+  { date: '2027-08-07', type: 'AS', title: 'California Sunset', text: 'Luźny wieczór na zachodnim wybrzeżu: chillout, letnie menu, muzyka akustyczna.' },
+  { date: '2027-08-13', type: 'EX', title: 'Friday the 13th', text: 'Piątek trzynastego w klimacie kultowych horrorów USA.', publish: false },
+  { date: '2027-08-28', type: 'SE', title: 'Miami White Party', text: 'Zakończenie wakacji w klimacie Miami Beach: DJ, house i latino, fotostrefa. Białe stylizacje mile widziane.' },
+  { date: '2027-09-25', type: 'AS', title: 'Back to the 90s & 00s', text: 'MTV i hity dwóch dekad – hip-hop, rock, pop i quiz muzyczny. Idealne wyjście ekipą przed Dniem Chłopaka.' },
+  { date: '2027-10-02', type: 'AS', title: 'Wild West Night', text: 'Dziki Zachód i korzenie marki Arizona: country, rock, BBQ i specjalny burger.' },
+  { date: '2027-10-23', type: 'SE', title: 'Arizona After Dark', text: 'Amerykańskie Halloween: DJ, mroczne dekoracje, tematyczne menu i konkurs na przebranie (dla chętnych).' },
+  { date: '2027-11-06', type: 'AS', title: 'Hollywood Night', text: 'Amerykańskie kino i kultowe filmy: muzyka filmowa, quiz i fotostrefa.' },
+  { date: '2027-11-12', type: 'EX', title: 'New York After Work', text: 'Miejski klimat Nowego Jorku: hip-hop, funk i luźny wieczór po pracy.', publish: false },
+  { date: '2027-11-27', type: 'SE', title: 'Viva Las Vegas – The Final Party', text: 'Andrzejkowy finał sezonu: DJ, czerwony dywan, eleganckie stylizacje i fotostrefa.' },
 ]

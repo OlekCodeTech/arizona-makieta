@@ -6,7 +6,7 @@ import { History, Team, Experience, TrainingCards, BusinessCards, ProductCards, 
 import Icon from '../Icon'
 import { MenuList, MenuQR } from './BarMenu'
 import { useCart, pln } from '../cart'
-import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events, VOUCHERS, COSMETICS_LIVE } from '../data'
+import { img, services, locations, trainings, posts, BOOKSY, SITE, BAR, events, EVENT_TYPES, EVENTS_SEASON, VOUCHERS, COSMETICS_LIVE } from '../data'
 
 const crumbs = (name, href) => [{ name, href }]
 
@@ -396,18 +396,60 @@ export function Hair() {
 
 /* ---------------- ARIZONA BAR ---------------- */
 const MONTHS = ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień']
+// Kalendarz imprez 2027 (brief Alana). Publikujemy SE + AS; Dni Wielunia jako „termin wkrótce”; piątki EX po decyzji.
+const PUBLIC_EVENTS = events.filter((e) => e.publish !== false)
+const BAR_PLACE = { '@type': 'Place', name: 'Arizona Bar', address: { '@type': 'PostalAddress', streetAddress: 'ul. św. Barbary 46B', addressLocality: 'Wieluń', postalCode: '98-300', addressCountry: 'PL' } }
+const eventSchemas = () => PUBLIC_EVENTS.filter((e) => !e.tba).map((e) => ({ '@type': 'Event', name: e.title, startDate: e.date, description: e.text, eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode', location: BAR_PLACE, organizer: { '@type': 'Organization', name: 'Arizona Barber Shop', url: SITE.url } }))
+
+function EventCalendar() {
+  const [type, setType] = useState('')
+  const list = PUBLIC_EVENTS.filter((e) => !type || e.type === type)
+  const count = (t) => PUBLIC_EVENTS.filter((e) => e.type === t).length
+  return (
+    <section className="section section--alt" id="kalendarz" aria-labelledby="cal-h">
+      <div className="container">
+        <SectionHead over={`Sezon ${EVENTS_SEASON}`} title="Kalendarz imprez 2027." text="Nie trzeba być klientem barbershopu. Zbierz ekipę, przyjdź na burgera, posłuchaj muzyki, pograj albo po prostu spędź wieczór w Arizonie. Motyw wieczoru to dodatek, nie warunek wejścia." />
+        <h2 id="cal-h" className="sr-only">Kalendarz imprez Arizona Bar 2027</h2>
+        <div className="chips ev-filter" role="group" aria-label="Rodzaj imprezy">
+          <button type="button" className={'chip' + (!type ? ' is-on' : '')} onClick={() => setType('')}>Wszystkie <span>{PUBLIC_EVENTS.length}</span></button>
+          {['SE', 'AS'].map((t) => <button key={t} type="button" className={'chip' + (type === t ? ' is-on' : '')} onClick={() => setType(t)}>{t === 'SE' ? 'Duże imprezy' : 'Arizona Saturdays'} <span>{count(t)}</span></button>)}
+        </div>
+        <ol className="events">
+          {list.map((e) => {
+            const d = new Date(e.date)
+            const ty = EVENT_TYPES[e.type]
+            return (
+              <li className={'event event--' + e.type.toLowerCase()} key={e.date + e.title}>
+                {e.tba
+                  ? <div className="event__date"><b className="event__tba">TBA</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></div>
+                  : <time dateTime={e.date} className="event__date"><b>{d.getDate()}</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></time>}
+                <div className="event__body">
+                  <span className="event__cat">{e.tba ? 'Dni Wielunia' : ty.label}</span>
+                  <h3>{e.title}</h3>
+                  <p className="muted">{e.text}</p>
+                </div>
+                <span className="event__hours"><Icon name="clock" size={14} /> {e.tba ? 'Termin wkrótce' : ty.hours}</span>
+              </li>
+            )
+          })}
+        </ol>
+        <p className="note">Dart, FIFA i planszówki – w miarę możliwości. Udział w konkursach i tematyczny ubiór są dobrowolne. Atrakcje i godziny potwierdzamy przed każdą imprezą na Instagramie i Facebooku.</p>
+      </div>
+    </section>
+  )
+}
+
 export function Bar() {
   const c = crumbs('Arizona Bar', '/arizona-bar')
   const faq = [
     { q: 'Kiedy jest otwarty Arizona Bar?', a: `${BAR.hours}. W tygodniu kawa i napoje dla klientów barbershopu.` },
     { q: 'Gdzie jest wejście do baru?', a: BAR.address + '.' },
   ]
-  const years = [...new Set(events.map((e) => e.date.slice(0, 4)))]
   return (
     <>
       <Seo title="Arizona Bar Wieluń – drinki, smash burger i wydarzenia"
-        description="Arizona Bar w Wieluniu: autorskie drinki, smash burgery, turnieje FIFA, beer pong, DJ-e i wieczory whisky. Kalendarz imprez 2027. Pt–Sob 18–23."
-        schema={[breadcrumbSchema(c), faqSchema(faq), { '@type': 'BarOrPub', name: 'Arizona Bar', servesCuisine: 'Burgery', address: { '@type': 'PostalAddress', streetAddress: 'ul. św. Barbary 46B', addressLocality: 'Wieluń', postalCode: '98-300', addressCountry: 'PL' },
+        description="Arizona Bar w Wieluniu: autorskie drinki, smash burgery, turnieje FIFA, beer pong, DJ-e i wieczory whisky. Kalendarz imprez 2027: Birthday Party, Miami White Party, Viva Las Vegas i Arizona Saturdays."
+        schema={[breadcrumbSchema(c), faqSchema(faq), ...eventSchemas(), { '@type': 'BarOrPub', name: 'Arizona Bar', servesCuisine: 'Burgery', address: { '@type': 'PostalAddress', streetAddress: 'ul. św. Barbary 46B', addressLocality: 'Wieluń', postalCode: '98-300', addressCountry: 'PL' },
           openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Friday', 'Saturday'], opens: '18:00', closes: '23:00' }] }]} />
       <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
         text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
@@ -442,24 +484,7 @@ export function Bar() {
             <aside className="menu-page__side"><MenuQR /></aside>
           </div>
         </section>
-        <section className="section section--alt" id="kalendarz" aria-labelledby="cal-h">
-          <div className="container">
-            <SectionHead over="Kalendarz imprez" title={`Wydarzenia ${years.join(' / ')}.`} text="Turnieje, imprezy, degustacje i akcje Arizona Local. Kalendarz uzupełniamy na bieżąco – wpadaj albo obserwuj nas na Instagramie." />
-            <h2 id="cal-h" className="sr-only">Kalendarz imprez Arizona Bar</h2>
-            <ol className="events">
-              {events.map((e) => {
-                const d = new Date(e.date)
-                return (
-                  <li className="event" key={e.date + e.title}>
-                    <time dateTime={e.date} className="event__date"><b>{d.getDate()}</b><span>{MONTHS[d.getMonth()].slice(0, 3)} {d.getFullYear()}</span></time>
-                    <div className="event__body"><span className="event__cat">{e.cat}</span><h3>{e.title}</h3><p className="muted">{e.text}</p></div>
-                  </li>
-                )
-              })}
-            </ol>
-            <p className="note">Makieta – przykładowe wydarzenia. W WordPress kalendarz z panelu: Alan dodaje i zmienia imprezy sam.</p>
-          </div>
-        </section>
+        <EventCalendar />
         <Faq items={faq} title="Arizona Bar – FAQ" />
         <LocationCards />
       </main>
