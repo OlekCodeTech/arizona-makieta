@@ -401,7 +401,6 @@ export function Bar() {
   const faq = [
     { q: 'Kiedy jest otwarty Arizona Bar?', a: `${BAR.hours}. W tygodniu kawa i napoje dla klientów barbershopu.` },
     { q: 'Gdzie jest wejście do baru?', a: BAR.address + '.' },
-    { q: 'Czy można zarezerwować bar na imprezę?', a: 'Tak – napisz do nas przez formularz kontaktowy (temat: Arizona Bar / wydarzenie).' },
   ]
   return (
     <>
@@ -412,7 +411,6 @@ export function Bar() {
       <PageHero over="Arizona Bar · Wieluń" title="Bar, burger, wydarzenia." crumbs={c} img={img('DSC09525')} pos="50% 50%"
         text="Po strzyżeniu zostań dłużej. Autorskie drinki, smash burgery ze 100% wołowiny, turnieje i imprezy z DJ-ami.">
         <Btn to="/arizona-bar/menu" icon="glass">Zobacz menu</Btn>
-        <Btn to="/kontakt?temat=Arizona Bar / wydarzenie" variant="outline">Zarezerwuj bar</Btn>
       </PageHero>
       <main id="main">
         <section className="section">
@@ -591,7 +589,7 @@ export function Contact() {
             </div>
             <div>
               <h2 className="h2">Napisz do nas.</h2>
-              <ContactForm topics={['Pytanie ogólne', 'Szkolenie barberskie', 'Beauty Business / mentoring', 'Franczyza', 'Praca', 'Voucher', 'Arizona Bar / wydarzenie', 'Współpraca']} />
+              <ContactForm topics={['Pytanie ogólne', 'Szkolenie barberskie', 'Beauty Business / mentoring', 'Franczyza', 'Praca', 'Voucher', 'Arizona Bar', 'Współpraca']} />
             </div>
           </div>
         </section>
